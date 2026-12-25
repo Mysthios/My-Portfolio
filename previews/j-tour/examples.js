@@ -77,6 +77,8 @@ function createTourExample(type) {
     }
     select.addEventListener("change", updateList);
     updateList();
+  } else if (type.startsWith("review-")) {
+    showReviewExample(panel, type, place);
   } else if (type === "api") {
     panel.innerHTML = `
       <strong>Ulasan contoh</strong>
@@ -146,4 +148,61 @@ function showTourMap(panel, route) {
   }
   draw(false);
   button.addEventListener("click", () => draw(button.getAttribute("aria-pressed") !== "true"));
+}
+
+// Simulasi lokal untuk tiap tahap pengiriman ulasan.
+function showReviewExample(panel, type, place) {
+  panel.classList.add("review-example");
+  const card = document.createElement("div");
+  card.className = "tour-sample-review";
+  const title = document.createElement("strong");
+  const action = document.createElement("button");
+  action.type = "button";
+  const result = document.createElement("output");
+  panel.append(title, card, action, result);
+
+  if (type === "review-form") {
+    title.textContent = place.name;
+    card.innerHTML = '<label>Rating <select><option value="">Pilih bintang</option></select></label><label>Komentar <textarea rows="2"></textarea></label>';
+    const rating = card.querySelector("select");
+    for (let i = 1; i <= 5; i++) rating.add(new Option(i + " bintang", i));
+    const comment = card.querySelector("textarea");
+    action.textContent = "Periksa ulasan";
+    action.onclick = () => {
+      result.textContent = rating.value && comment.value.trim()
+        ? "Siap dikirim · " + rating.value + "/5"
+        : "Isi rating dan komentar dulu.";
+    };
+    return;
+  }
+
+  card.innerHTML = "<span>★★★★★</span><p>Pemandangan pantainya indah.</p>";
+  if (type === "review-status") {
+    title.textContent = "Kirim ulasan";
+    action.textContent = "Kirim";
+    action.onclick = () => {
+      action.disabled = true;
+      action.textContent = "Mengirim…";
+      result.textContent = "isSubmitting = true";
+      setTimeout(() => {
+        action.disabled = false;
+        action.textContent = "Ulangi";
+        result.textContent = "isSubmitting = false · Ulasan tampil paling atas";
+      }, 1000);
+    };
+  } else if (type === "review-response") {
+    title.textContent = "POST /api/reviews";
+    card.append(tourPhoto(place));
+    action.textContent = "Lihat respons contoh";
+    action.onclick = () => {
+      result.textContent = "201 Created · success = true · data = ulasan";
+    };
+  } else if (type === "review-storage") {
+    title.textContent = "Cloudinary → Firestore";
+    card.append(tourPhoto(place));
+    action.textContent = "Lihat data contoh";
+    action.onclick = () => {
+      result.textContent = "images[0] · url + publicId\nrating · 5\ncomment · Pemandangan pantainya indah.";
+    };
+  }
 }

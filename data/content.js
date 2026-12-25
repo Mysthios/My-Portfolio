@@ -283,6 +283,11 @@ Text(viewModel.article.subheadline)
               paragraphs: [
                 "I added six points of space between lines in the article body. That lets the system handle the text size while giving each line of a long paragraph more room. The extra space belongs to the article text, so it leaves the title and the controls alone.",
               ],
+              image: {
+                src: "assets/ticle/article.webp?v=2",
+                alt: "The article body in Ticle with extra space between lines.",
+                caption: "Article body · 6 points of extra line spacing",
+              },
               code: {
                 file: "ArticleDetail.swift",
                 source: `Text(viewModel.article.content)
@@ -323,6 +328,13 @@ Text(viewModel.article.subheadline)
           paragraphs: [
             "I started with a simple question. How does an app know that a story takes five minutes to read? For a new article, I count the space-separated words, divide by 200 using whole minutes, and show at least one minute. A 1,000-word draft gives an estimate of five minutes.",
             "The 13 minutes on the sample cards is a placeholder. Every sample has the same value, so these screenshots show where the estimate appears. To see whether the number helps people choose a story, I’d give them a feed with different reading times and a few minutes to spare.",
+          ],
+          images: [
+            {
+              src: "assets/ticle/discover.webp?v=2",
+              alt: "Discover cards with a reading estimate next to the bookmark.",
+              caption: "The sample feed shows 13 minutes on each card.",
+            },
           ],
           code: {
             file: "WriteArticleViewModel.swift",
@@ -476,6 +488,13 @@ Text(viewModel.article.subheadline)
             "For a desk planner, the size of a model affects every decision that follows. The catalog lists the Magic Keyboard as 27.9 cm wide. If the model were too small, the space beside it would look available even when the real keyboard would fill it.",
             "The app uses a scale factor of one on all three axes. That preserves the dimensions we prepared in the asset. It also generates collision shapes so a tap on a model can select it. I learned to think about how a model would behave when someone tried to use it on a surface.",
           ],
+          images: [
+            {
+              src: "assets/deskscape/setup.webp",
+              alt: "A virtual keyboard and mouse placed together on the desk.",
+              caption: "The keyboard and mouse share the same desk at 1:1 scale.",
+            },
+          ],
           code: {
             file: "ItemCategory.swift",
             source: `public var scaleCorrection: SIMD3<Float> {
@@ -603,6 +622,13 @@ let flatPos = SIMD3<Float>(focusPos.x, targetY, focusPos.z)`,
             "The first thing a reviewer sees is the imported document. I initially worked on converting Word files to Markdown. When I revisited the import flow, I gave Word and RTF files a separate path. AppKit reads the text with its formatting, and the editor keeps those attributes alongside the document structure.",
             "That gave me a concrete way to check the result. In a test, I used a centered heading with a custom font, line spacing, and indentation, then checked that those details survived a round trip through the document model.",
           ],
+          images: [
+            {
+              src: "assets/lawtionary/document.webp",
+              alt: "A contract in the editor with numbered clauses and section headings.",
+              caption: "Headings and numbered clauses in the editor",
+            },
+          ],
           code: {
             file: "DocumentStorageManager.swift",
             source: `case "docx", "doc", "rtf", "html", "htm":
@@ -624,6 +650,7 @@ case "txt", "":
             "Once the document opened with its formatting intact, I ran into a problem halfway through a contract. Typing updated the text in AppKit, which then sent the change back to SwiftUI. SwiftUI could ask the editor to render that same text again. Replacing the text storage at that point reset the scroll position.",
             "I added a check before replacing the content. If the text and its formatting already match, the editor keeps the existing text view and updates the controls. The reader can continue from the same clause.",
           ],
+          illustration: "reading-position",
           code: {
             file: "HighlightedDocumentTextEditor.swift",
             source: `if rendered.isEqual(to: textView.attributedString()) {
@@ -802,6 +829,13 @@ case "txt", "":
             "In the preview, choose Pantai, open Pantai Papuma, and save it. When you return to the list, Tersimpan gives you a shortlist to revisit.",
           ],
           preview: "feed",
+          images: [
+            {
+              src: "assets/j-tour/screen-explore.png",
+              alt: "Explore screen with a search field and destination cards.",
+              caption: "Search by name or location in Explore",
+            },
+          ],
           code: {
             file: "search_page.dart",
             source: `filtered = filtered
@@ -846,6 +880,7 @@ case "txt", "":
             },
             {
               "heading": "From the form to Riverpod",
+              demo: "review-form",
               "paragraphs": [
                 "The form checks for a rating and a comment before sending. It passes the current destination and any photos to the review provider. The visitor can also submit a review without a photo."
               ],
@@ -856,6 +891,7 @@ case "txt", "":
             },
             {
               "heading": "While the upload runs",
+              demo: "review-status",
               "paragraphs": [
                 "Riverpod sets isSubmitting to true so the form can disable the send button. On success, the new review goes to the top of the list. On failure, the provider records the error and lets the visitor try again."
               ],
@@ -866,6 +902,7 @@ case "txt", "":
             },
             {
               "heading": "Receiving the upload",
+              demo: "review-response",
               "paragraphs": [
                 "Express checks the session before accepting a review. Multer reads up to five files under the images field. The controller takes the author’s identity from the authenticated user and returns the saved review with HTTP 201."
               ],
@@ -876,6 +913,7 @@ case "txt", "":
             },
             {
               "heading": "Storing the photo and the review",
+              demo: "review-storage",
               "paragraphs": [
                 "Cloudinary returns a secure URL and a public ID for each upload. Firestore stores those references with the rating and comment. If the write fails, the service attempts to remove the uploaded photos. The service uses one document ID per visitor and destination, so two submissions cannot create duplicate reviews."
               ],

@@ -105,7 +105,7 @@ function renderExample({ heading, paragraphs, image, code, preview, demo }, prev
   return example;
 }
 
-function renderSection({ id, heading, summary, paragraphs, images, examples, examplesLabel, code, takeaway, links, preview }, previewButton) {
+function renderSection({ id, heading, summary, paragraphs, images, examples, examplesLabel, code, illustration, takeaway, links, preview }, previewButton) {
   const section = document.createElement("section");
   section.className = "case-section";
   if (id) section.id = id;
@@ -129,14 +129,17 @@ function renderSection({ id, heading, summary, paragraphs, images, examples, exa
   }
   if (!summary) section.append(body);
   // Teks dan kode di kiri, galeri di kanan. Di HP urutannya tetap sama.
-  const copy = images?.length ? document.createElement("div") : body;
+  const visual = illustration === "reading-position"
+    ? createReadingPositionExample()
+    : images?.length ? renderGallery(images) : null;
+  const copy = visual ? document.createElement("div") : body;
   fillParagraphs(copy, paragraphs);
   addPreview(copy, preview, previewButton);
   if (code?.source) copy.append(renderCode(code));
-  if (images?.length) {
+  if (visual) {
     const pair = document.createElement("div");
-    pair.className = "case-pair case-pair-gallery";
-    pair.append(copy, renderGallery(images));
+    pair.className = images?.length ? "case-pair case-pair-gallery" : "case-pair";
+    pair.append(copy, visual);
     body.append(pair);
   }
   // Grup opsional untuk urutan implementasi yang bisa dibuka pembaca.
@@ -273,3 +276,28 @@ const projectId = new URLSearchParams(location.search).get("id");
 const project = projects.find((entry) => entry.id === projectId);
 renderProject(project);
 playEntrance(document.querySelector(".case-header"));
+
+// Ilustrasi posisi baca, memakai teks contoh dan tanpa mengubah dokumen asli.
+function createReadingPositionExample() {
+  const panel = document.createElement("div");
+  panel.className = "reading-example";
+  panel.innerHTML = `
+    <strong>Editing a clause</strong>
+    <div class="clause">
+      <small>Page 4 of 9 · Article 6</small>
+      <p>The parties agree to the terms below.</p>
+    </div>
+    <button type="button">Edit this clause</button>
+    <output></output>`;
+  const button = panel.querySelector("button");
+  const text = panel.querySelector("p");
+  const result = panel.querySelector("output");
+  const original = text.textContent;
+  button.onclick = () => {
+    const edited = text.textContent === original;
+    text.textContent = edited ? "Both parties agree to the terms below." : original;
+    result.textContent = edited ? "The editor stays on page 4." : "";
+    button.textContent = edited ? "Undo edit" : "Edit this clause";
+  };
+  return panel;
+}

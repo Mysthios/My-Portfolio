@@ -270,3 +270,18 @@ body:has(#j-tour-preview[open]) { overflow: hidden; }
 .tour-load { display: flex; align-items: center; gap: 0.7rem; min-height: 5.5rem; }
 .tour-load img { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: 0.5rem; }
 .tour-sample-review span { color: #b37300; letter-spacing: 0.1em; }
+
+.review-example textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem;
+  border: 1px solid #d3d3d3;
+  border-radius: 0.6rem;
+  font: inherit;
+  resize: vertical;
+}
+.review-example label + label { display: block; margin-top: 0.65rem; }
+.review-example img { width: 100%; margin-top: 0.65rem; border-radius: 0.5rem; }
+.review-example output { white-space: pre-line; overflow-wrap: anywhere; }
+.review-example button:disabled { opacity: 0.65; cursor: wait; }
