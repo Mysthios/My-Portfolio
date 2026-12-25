@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio project case study.">
+    <title>Project | Portfolio</title>
+    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="j-tour-preview.css?v=4">
+    <link rel="stylesheet" href="preview.css?v=5">
+    <link rel="stylesheet" href="lawtionary-preview.css?v=2">
+    <script src="vendor/anime.umd.min.js" defer></script>
+    <script src="content.js?v=19" defer></script>
+    <script src="app.js?v=3" defer></script>
+    <script src="preview.js?v=5" defer></script>
+    <script src="lawtionary-data.js?v=1" defer></script>
+    <script src="lawtionary-preview.js?v=3" defer></script>
+    <script src="j-tour-preview.js?v=2" defer></script>
+    <script src="j-tour-examples.js?v=2" defer></script>
+    <script src="project.js?v=16" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <main id="main-content" tabindex="-1">
+      <noscript>
+        <p class="container">Enable JavaScript to view the project.</p>
+      </noscript>
+
+      <!-- Template untuk semua proyek. Edit data studi kasus di content.js. -->
+      <article class="container project-detail" aria-labelledby="project-heading">
+        <div class="case-header">
+          <div>
+            <div class="case-platform" hidden>
+              <p class="eyebrow" id="project-platform"></p>
+              <ul class="tech-stack" id="detail-tech" aria-label="Tech stack"></ul>
+            </div>
+            <h1 id="project-heading"></h1>
+            <p class="case-role" id="detail-role" hidden></p>
+            <p class="case-summary" id="project-summary"></p>
+            <div class="case-actions" hidden>
+              <ul class="text-links" id="detail-links" aria-label="Project links"></ul>
+            </div>
+          </div>
+        </div>
+        <div id="project-details" hidden>
+          <div class="case-content" id="case-content"></div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="container site-footer">
+      <a href="#main-content">Back to top</a>
+    </footer>
+
+    <dialog id="app-preview" aria-label="Ticle interactive preview">
+      <div class="preview-controls">
+        <button type="button" id="preview-size" aria-pressed="false">Larger text</button>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </div>
+      <div class="preview-device">
+        <div class="preview-bar">
+          <button type="button" id="preview-back" hidden>← Discover</button>
+          <h2 id="preview-title" tabindex="-1">Discover</h2>
+        </div>
+        <div class="preview-feed" tabindex="0" role="region" aria-label="Discover feed"></div>
+        <article class="preview-story" tabindex="0" aria-label="Article" hidden></article>
+      </div>
+    </dialog>
+
+    <dialog id="j-tour-preview" lang="id" aria-label="Pratinjau J-Tour">
+      <header>
+        <img src="images/j-tour/icon.png" alt="">
+        <strong>J-Tour</strong>
+        <span>Data contoh</span>
+        <form method="dialog"><button type="submit">Tutup</button></form>
+      </header>
+      <div class="tour-scroll">
+        <section class="tour-explore">
+          <h2>Eksplor Wisata</h2>
+          <input type="search" placeholder="Cari wisata..." aria-label="Cari wisata">
+          <div class="tour-filters" role="group" aria-label="Filter destinasi"></div>
+          <p class="tour-count" role="status"></p>
+          <div class="tour-list"></div>
+        </section>
+        <article class="tour-detail" hidden>
+          <button type="button" class="tour-back">← Kembali</button>
+          <img class="tour-photo" alt="">
+          <h2 tabindex="-1"></h2>
+          <p class="tour-category"></p>
+          <p class="tour-description"></p>
+          <button type="button" class="tour-save" aria-pressed="false"></button>
+          <h3>Ulasan &amp; Penilaian</h3>
+          <div class="tour-result" hidden></div>
+          <button type="button" class="tour-write">Tulis Ulasan</button>
+        </article>
+        <article class="tour-review" hidden>
+          <button type="button" class="tour-back">← Kembali</button>
+          <h2 tabindex="-1">Tulis Ulasan</h2>
+          <p class="tour-place"></p>
+          <form class="tour-form">
+            <fieldset>
+              <legend>Rating</legend>
+              <div class="tour-stars"></div>
+            </fieldset>
+            <label for="tour-comment">Ulasan</label>
+            <textarea id="tour-comment" maxlength="500" rows="4" placeholder="Tulis ulasan Anda tentang tempat ini..." required></textarea>
+            <div class="tour-photo-row">
+              <strong>Foto</strong>
+              <button type="button" class="tour-add" aria-expanded="false">+ Tambah</button>
+            </div>
+            <div class="tour-sources" hidden>
+              <button type="button" data-source="camera">Kamera</button>
+              <button type="button" data-source="gallery">Galeri</button>
+            </div>
+            <div class="tour-picker" hidden></div>
+            <div class="tour-attachments"></div>
+            <p class="tour-feedback" role="status"></p>
+            <button type="submit" class="tour-submit">Kirim Ulasan</button>
+          </form>
+        </article>
+      </div>
+    </dialog>
+
+    <dialog id="law-preview" lang="id" aria-label="Pratinjau Lawtionary">
+      <header class="law-header">
+        <img src="images/lawtionary-logo.png" alt="">
+        <strong>Lawtionary</strong>
+        <span>Simulasi · Dokumen uji</span>
+        <button type="button" id="law-reset">Reset</button>
+        <form method="dialog"><button type="submit" aria-label="Tutup preview">Tutup</button></form>
+      </header>
+      <section id="law-dashboard" hidden>
+        <nav class="law-library-nav" aria-label="Dashboard">
+          <button type="button" id="law-library">Dokumen</button>
+          <button type="button" id="law-dictionary">Kamus</button>
+        </nav>
+        <div id="law-library-view">
+          <div class="law-toolbar">
+            <strong>Dokumen</strong>
+            <input type="search" id="law-search" aria-label="Cari dokumen" placeholder="Search">
+          </div>
+          <div id="law-grid"></div>
+        </div>
+        <div id="law-dictionary-view" hidden>
+          <div class="law-toolbar"><strong>Kamus</strong></div>
+          <div class="law-glossary">
+            <div id="law-lookup">
+              <h2>Lawtionary</h2>
+              <input type="search" id="law-query" aria-label="Telusuri glosarium hukum" placeholder="Telusuri glosarium hukum…">
+              <h3>Istilah Lainnya</h3>
+              <div id="law-terms"></div>
+            </div>
+            <div id="law-definition" hidden>
+              <button type="button" id="law-back">‹ Kembali</button>
+              <h2></h2>
+              <section>
+                <h3>Definisi utama</h3>
+                <p></p>
+                <strong>Dasar hukum</strong>
+                <p></p>
+              </section>
+              <h3>Lihat Juga</h3>
+              <div id="law-related"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="law-editor">
+        <div class="law-toolbar">
+          <button type="button" id="law-home" aria-label="Kembali ke Dashboard" title="Kembali ke Dashboard"><span class="law-folder" aria-hidden="true"></span></button>
+          <button type="button" id="law-docs" aria-label="Documents" title="Documents"><span class="law-panel-icon" aria-hidden="true"></span></button>
+          <strong id="law-title"></strong>
+          <details id="law-analysis">
+            <summary>Analisis</summary>
+            <div>
+              <button type="button" id="law-review">Periksa ulang</button>
+              <button type="button" id="law-review-part">Periksa bagian ini</button>
+              <button type="button" id="law-review-all">Periksa seluruh dokumen dari awal</button>
+            </div>
+          </details>
+          <button type="button" id="law-export" title="Ekspor dokumen (.txt)">Export</button>
+          <button type="button" id="law-side" aria-label="Panel Saran" title="Panel Saran"><span class="law-panel-icon" aria-hidden="true"></span></button>
+        </div>
+        <div class="law-workspace">
+          <nav class="law-files" aria-label="Documents">
+            <h3>Documents</h3>
+            <div id="law-files"></div>
+            <button type="button" id="law-kamus">Kamus</button>
+          </nav>
+          <div class="law-page">
+            <div class="law-controls" aria-label="Pengaturan tampilan">
+              <div>
+                <button type="button" id="law-smaller" aria-label="Perkecil ukuran font">A</button>
+                <output id="law-font">18pt</output>
+                <button type="button" id="law-larger" aria-label="Perbesar ukuran font">A</button>
+              </div>
+              <div>
+                <button type="button" id="law-minus" aria-label="Zoom out">−</button>
+                <button type="button" id="law-size" title="Reset zoom">100%</button>
+                <button type="button" id="law-plus" aria-label="Zoom in">+</button>
+              </div>
+            </div>
+            <div class="law-reader" tabindex="0" role="region" aria-label="Dokumen">
+              <article class="law-paper" aria-label="Editor dokumen" spellcheck="false"></article>
+            </div>
+            <div class="law-pager">
+              <button type="button" id="law-prev" aria-label="Temuan sebelumnya">‹</button>
+              <output id="law-position"></output>
+              <button type="button" id="law-next" aria-label="Temuan berikutnya">›</button>
+            </div>
+          </div>
+          <aside class="law-side" aria-label="Panel Saran">
+            <h3>Sugestis Perbaikan <span id="law-count"></span></h3>
+            <div id="law-suggestions"></div>
+          </aside>
+        </div>
+        <p class="law-status" role="status"></p>
+      </section>
+    </dialog>
+
+    <dialog id="tutorial-viewer" aria-label="Project tutorial">
+      <div class="viewer-toolbar">
+        <form method="dialog">
+          <button type="submit" autofocus>Close</button>
+        </form>
+      </div>
+      <video controls playsinline preload="none" aria-label="Deskscape tutorial"></video>
+      <p id="tutorial-error" hidden>Video unavailable. Read the steps in the project below.</p>
+    </dialog>
+
+    <dialog id="image-viewer" aria-label="Image viewer">
+      <div class="viewer-toolbar">
+        <button type="button" id="viewer-scale">Actual size</button>
+        <form method="dialog">
+          <button type="submit" autofocus>Close</button>
+        </form>
+      </div>
+      <div class="viewer-image" tabindex="0" role="region" aria-label="Image">
+        <img alt="">
+      </div>
+    </dialog>
+  </body>
+</html>

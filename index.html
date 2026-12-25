@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Developer portfolio and project case studies.">
+    <title>Developer Portfolio</title>
+    <link rel="stylesheet" href="styles.css?v=11">
+    <script src="vendor/anime.umd.min.js" defer></script>
+    <script src="content.js?v=19" defer></script>
+    <script src="app.js?v=3" defer></script>
+    <script src="home.js?v=2" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <main id="main-content" tabindex="-1">
+      <noscript>
+        <p class="container">Enable JavaScript to view the portfolio.</p>
+      </noscript>
+
+      <!-- Edit profil, kontak, dan isi proyek di content.js. -->
+      <section class="container hero" id="home" aria-labelledby="profile-name">
+        <div>
+          <h1 id="profile-name" tabindex="-1"></h1>
+          <div class="hero-links">
+            <a class="hero-link" href="#projects">View work</a>
+            <a class="hero-link hero-link-secondary" href="#contact">Contact</a>
+          </div>
+        </div>
+        <div class="portrait-frame" id="profile-photo"></div>
+      </section>
+
+      <section class="container projects-section" id="projects" aria-labelledby="projects-heading">
+        <h2 class="section-heading" id="projects-heading" tabindex="-1">Selected work</h2>
+        <div class="project-grid" id="project-grid"></div>
+        <p class="muted" id="empty-projects" hidden>No projects listed yet.</p>
+      </section>
+
+      <section class="container split-section" id="about" aria-labelledby="about-heading">
+        <h2 class="section-heading" id="about-heading" tabindex="-1">About me</h2>
+        <div class="about-copy" id="profile-about"></div>
+      </section>
+
+      <section class="container split-section" id="contact" aria-labelledby="contact-heading">
+        <h2 class="section-heading" id="contact-heading" tabindex="-1">Contact</h2>
+        <ul class="contact-links" id="profile-links" aria-label="Contact links"></ul>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <a href="#home">Back to top</a>
+    </footer>
+
+    <template id="project-card-template">
+      <a class="project-card" data-project-entry>
+        <div class="card-copy">
+          <p class="eyebrow"></p>
+          <h3></h3>
+          <p class="card-description"></p>
+          <ul class="tech-stack" aria-label="Tech stack"></ul>
+        </div>
+      </a>
+    </template>
+  </body>
+</html>

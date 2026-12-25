@@ -1,0 +1,10 @@
+{
+  "name": "athar-portfolio",
+  "private": true,
+  "scripts": {
+    "vendor:anime": "node scripts/vendor-anime.cjs"
+  },
+  "dependencies": {
+    "animejs": "5.0.1"
+  }
+}

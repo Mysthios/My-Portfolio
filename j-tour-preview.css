@@ -1,0 +1,272 @@
+/* Warna dan kartu mengikuti halaman Eksplor Wisata di aplikasi Flutter. */
+body:has(#j-tour-preview[open]) { overflow: hidden; }
+
+#j-tour-preview {
+  --tour-blue: #006cb1;
+  width: min(94vw, 410px);
+  height: min(90dvh, 45rem);
+  max-width: none;
+  max-height: none;
+  background: #f6f6f6;
+  color: #181818;
+  padding: 0;
+  border: 0;
+  border-radius: 1.35rem;
+  box-shadow: 0 18px 80px rgb(0 0 0 / 20%);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+#j-tour-preview[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+#j-tour-preview::backdrop { background: rgb(22 20 16 / 55%); }
+
+#j-tour-preview header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  background: white;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+#j-tour-preview header img { width: 1.8rem; border-radius: 0.5rem; }
+#j-tour-preview header span { font-size: 0.8rem; color: #626262; }
+#j-tour-preview form { margin-left: auto; }
+
+#j-tour-preview button {
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+
+.tour-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+
+#j-tour-preview h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.03em; }
+
+#j-tour-preview input {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin: 0.85rem 0;
+  border: 1px solid #dedede;
+  border-radius: 0.85rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.tour-filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+#j-tour-preview .tour-filters button {
+  color: var(--tour-blue);
+  background: white;
+  padding: 0.4rem 0.7rem;
+  border-radius: 2rem;
+  font-size: 0.82rem;
+}
+
+#j-tour-preview button[aria-pressed="true"] { background: var(--tour-blue); color: white; }
+.tour-count { font-size: 0.86rem; margin: 1rem 0 0.7rem; color: #5f5f5f; }
+.tour-list { display: grid; gap: 0.85rem; }
+
+#j-tour-preview .tour-list button {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0;
+  text-align: left;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 6%);
+}
+
+.tour-list img {
+  width: 100%;
+  aspect-ratio: 1.1;
+  object-fit: cover;
+  border-radius: 1rem 0 0 1rem;
+}
+
+.tour-list strong { font-size: 1rem; }
+.tour-list small { display: block; color: #606060; font-weight: 400; font-size: 0.82rem; }
+.tour-list small + small { color: var(--tour-blue); font-weight: 600; }
+#j-tour-preview .tour-back { padding-left: 0; margin-bottom: 0.6rem; }
+.tour-photo { width: 100%; height: clamp(9rem, 32dvh, 17rem); object-fit: cover; border-radius: 1rem; margin-bottom: 1rem; }
+.tour-category { color: #606060; font-size: 0.9rem; margin-bottom: 1rem; }
+
+#j-tour-preview .tour-save {
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 0.8rem;
+  border-radius: 0.7rem;
+  color: white;
+  background: #202020;
+}
+
+/* Ulasan lokal di preview J-Tour. */
+.tour-detail h3 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
+#j-tour-preview .tour-write {
+  width: 100%;
+  border: 1px solid var(--tour-blue);
+  color: var(--tour-blue);
+  border-radius: 2rem;
+}
+.tour-place { color: #606060; margin-bottom: 1.25rem; }
+.tour-form fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.tour-form legend, .tour-form > label, .tour-photo-row strong { font-weight: 600; }
+.tour-stars, .tour-photo-row, .tour-sources, .tour-attachments, .tour-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tour-stars label { position: relative; cursor: pointer; }
+#j-tour-preview .tour-stars input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.tour-stars span { display: block; color: #aaa; font-size: 2rem; padding: 0 0.2rem; }
+.tour-stars label:has(input:checked) span,
+.tour-stars label:has(~ label input:checked) span { color: #ed9900; }
+.tour-stars input:focus-visible + span { outline: 2px solid var(--tour-blue); border-radius: 0.4rem; }
+.tour-form textarea {
+  display: block;
+  width: 100%;
+  padding: 0.85rem;
+  margin-top: 0.5rem;
+  border: 1px solid #bcd4e5;
+  border-radius: 0.75rem;
+  resize: vertical;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+.tour-photo-row { justify-content: space-between; margin-top: 0.75rem; }
+#j-tour-preview .tour-add, #j-tour-preview .tour-sources button { color: var(--tour-blue); }
+#j-tour-preview .tour-add:disabled { opacity: 0.45; cursor: default; }
+#j-tour-preview .tour-sources button { background: white; border-radius: 0.7rem; flex: 1; }
+.tour-picker, .tour-attachments { margin-top: 0.6rem; flex-wrap: wrap; }
+#j-tour-preview .tour-picker button { padding: 0; flex: 1; color: var(--tour-blue); }
+.tour-picker img, .tour-attachments img, .tour-result img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.6rem;
+}
+.tour-camera img { aspect-ratio: 2; margin-bottom: 0.5rem; }
+.tour-attachments > div { width: 4.5rem; position: relative; }
+#j-tour-preview .tour-attachments button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  background: #222e;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.25rem;
+}
+.tour-feedback { color: #494949; font-size: 0.9rem; margin-top: 0.6rem; }
+#j-tour-preview .tour-submit {
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  border-radius: 0.75rem;
+  color: white;
+  background: var(--tour-blue);
+}
+.tour-result { background: white; padding: 1rem; border-radius: 0.8rem; }
+.tour-result p { white-space: pre-wrap; margin-top: 0.35rem; }
+.tour-result img { display: inline-block; width: 4.5rem; margin: 0.75rem 0.5rem 0 0; }
+
+/* Contoh di samping tiap paragraf studi kasus. */
+.tour-example {
+  min-width: 0;
+  width: min(100%, 19rem);
+  margin-inline: auto;
+  padding: 1rem;
+  background: #f6f6f6;
+  border: 1px solid #dedad3;
+  border-radius: 0.9rem;
+  box-shadow: 0 6px 18px rgb(18 18 18 / 5%);
+  font: 0.9rem/1.5 system-ui, sans-serif;
+}
+.tour-example > strong { display: block; margin-bottom: 0.7rem; }
+.tour-example button, .tour-example select {
+  width: 100%;
+  border-radius: 0.6rem;
+  padding: 0.65rem;
+  font: inherit;
+  cursor: pointer;
+}
+.tour-example button {
+  margin-top: 0.7rem;
+  color: white;
+  background: #006cb1;
+  font-weight: 550;
+  border: 0;
+}
+.tour-example select {
+  display: block;
+  margin-top: 0.35rem;
+  color: #181818;
+  background: white;
+  border: 1px solid #d3d3d3;
+}
+.tour-example output:not(:empty) { display: block; margin-top: 0.6rem; color: #346241; }
+.tour-viewfinder, .tour-map { position: relative; overflow: hidden; border-radius: 0.65rem; }
+.tour-viewfinder img { width: 100%; aspect-ratio: 1.6; object-fit: cover; }
+.tour-viewfinder::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 0.4rem;
+}
+.photo-taken .tour-viewfinder::after { display: none; }
+.photo-taken .tour-viewfinder img { aspect-ratio: 1.3; }
+.tour-map { aspect-ratio: 1; background: #e4e9de; }
+.tour-map canvas, .tour-tiles {
+  position: absolute;
+  width: 145%;
+  height: 145%;
+  left: -42%;
+  top: -8%;
+}
+.tour-tiles { display: grid; grid-template-columns: 1fr 1fr; }
+.tour-tiles img { width: 100%; height: 100%; }
+.tour-map a {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.12rem 0.35rem;
+  background: #ffffffed;
+  font-size: 0.7rem;
+}
+.tour-weather, .tour-load, .tour-sample-review {
+  padding: 1rem 0.75rem;
+  background: white;
+  border-radius: 0.65rem;
+}
+.tour-weather, .tour-load { margin-bottom: 0.8rem; font-weight: 600; }
+.tour-weather { font-size: 1rem; white-space: pre-wrap; }
+.tour-load { display: flex; align-items: center; gap: 0.7rem; min-height: 5.5rem; }
+.tour-load img { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: 0.5rem; }
+.tour-sample-review span { color: #b37300; letter-spacing: 0.1em; }

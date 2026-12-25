@@ -1,0 +1,212 @@
+/* Pembuka studi kasus dengan preview interaktif. */
+.case-header.with-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: var(--case-gap);
+}
+
+.with-preview .case-summary { max-width: 38ch; }
+
+.preview-insight {
+  max-width: 50ch;
+  margin-top: 1.3rem;
+  color: var(--muted);
+}
+
+.with-preview .hero-link, .preview-cover, .example-preview { cursor: pointer; }
+
+.preview-cover {
+  justify-self: center;
+  width: min(100%, 16.5rem);
+  padding: 0.32rem;
+  border: 1px solid #c9c6bf;
+  border-radius: 1.8rem;
+  background: white;
+  box-shadow: 0 12px 32px rgb(30 28 24 / 10%);
+}
+
+.preview-cover img {
+  width: 100%;
+  border-radius: 1.5rem;
+}
+
+.example-preview {
+  margin-top: 1rem;
+  padding: 0.4rem 0.85rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+
+/* Area baca terpisah supaya scroll halaman dan scroll aplikasi tidak berebut. */
+body:has(#app-preview[open]) { overflow: hidden; }
+
+#app-preview {
+  width: min(94vw, 402px);
+  height: min(92dvh, 54rem);
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  border-radius: 1.3rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 18px 80px rgb(0 0 0 / 20%);
+}
+
+#app-preview[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+#app-preview::backdrop { background: rgb(22 20 16 / 55%); }
+
+.preview-controls, .preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.65rem 1rem;
+}
+
+.preview-controls button, .preview-bar button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 550;
+  padding: 0.45rem 0.7rem;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+
+.preview-controls button { font-size: 0.9rem; }
+.preview-controls button[aria-pressed="true"] { background: var(--ink); color: white; }
+
+.preview-device {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: white;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.larger-text .preview-device { font-size: 1.4rem; }
+
+.preview-bar {
+  border-bottom: 1px solid #e8e8e8;
+  padding-block: 0.7rem;
+}
+
+.preview-bar h2 {
+  font-size: 2em;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.preview-bar:has(button:not([hidden])) h2 {
+  font-size: 0.92em;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-align: right;
+}
+
+.preview-bar button {
+  flex-shrink: 0;
+  padding-inline: 0;
+  font-size: 0.9em;
+}
+
+.preview-feed, .preview-story {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: 1rem;
+  outline-offset: -3px;
+}
+
+.preview-feed:focus-visible, .preview-story:focus-visible { outline: 2px solid #777; }
+
+.preview-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem;
+  /* Jarak di kedua sisi Spacer() pada HStack di Discover.swift. */
+  gap: 0.25rem 2rem;
+  width: 100%;
+  padding: 1.25rem 0;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #e7e7e7;
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.preview-card:focus-visible { outline-offset: -2px; }
+.preview-card:hover .preview-headline { text-decoration: underline; }
+
+.preview-author, .preview-time {
+  grid-column: 1 / -1;
+  font-size: 0.75em;
+  font-weight: 500;
+}
+
+.preview-author { margin-bottom: 0.4rem; }
+.preview-time { margin-top: 0.55rem; color: #626262; }
+
+.preview-headline, .preview-story h3 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.preview-headline {
+  font-size: 1.375em;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.preview-deck { font-size: 0.93em; color: #656565; }
+
+.preview-card .preview-deck {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.preview-card .media-frame {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: start;
+}
+
+.preview-card img, .preview-story img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0.45rem;
+}
+
+.preview-card img { aspect-ratio: 1; }
+.preview-story { padding-block: 1.3rem 2.5rem; }
+.preview-story h3 { font-size: 1.75em; }
+.preview-story .preview-deck { margin-top: 0.5rem; }
+.preview-story .media-frame { margin-block: 1.1rem; }
+.preview-story img { aspect-ratio: 1.8; }
+.preview-story p:not(.preview-deck) { line-height: 1.65; margin-top: 1.1em; }
+
+@media (max-width: 42rem) {
+  .case-header.with-preview { grid-template-columns: minmax(0, 1fr); }
+  .with-preview h1 { font-size: 3.4rem; }
+  .preview-cover { width: min(100%, 14rem); }
+  .preview-insight { margin-top: 0.9rem; }
+  #app-preview { width: min(100%, 402px); height: 100dvh; border-radius: 0; }
+  .preview-controls { padding-top: max(0.65rem, env(safe-area-inset-top)); }
+}
+
+@media (max-width: 24rem) {
+  .preview-card { grid-template-columns: minmax(0, 1fr) 3.75rem; gap: 0.25rem 0.6rem; }
+}
