@@ -1,4 +1,4 @@
-// Isi halaman utama dan kartu proyek berasal dari content.js.
+// Isi halaman utama dan kartu proyek berasal dari data/content.js.
 const profileName = document.getElementById("profile-name");
 const projectsHeading = document.getElementById("projects-heading");
 const grid = document.getElementById("project-grid");

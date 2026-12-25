@@ -1,5 +1,5 @@
 // Pratinjau interaktif di samping penjelasan teknis J-Tour.
-// Semua data contoh ada di content.js. Hanya ubin peta yang dimuat dari luar.
+// Semua data contoh ada di data/content.js. Hanya ubin peta yang dimuat dari luar.
 function createTourExample(type) {
   const panel = document.createElement("div");
   panel.className = "tour-example";

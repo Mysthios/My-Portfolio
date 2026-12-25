@@ -1,4 +1,4 @@
-// Kode bersama untuk Home dan halaman detail. Ubah isi portofolio di content.js.
+// Kode bersama untuk Home dan halaman detail. Ubah isi portofolio di data/content.js.
 const { profile, projects } = portfolioContent;
 
 document.querySelector(".skip-link").addEventListener("click", (event) => {

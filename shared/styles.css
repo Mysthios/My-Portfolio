@@ -274,7 +274,7 @@ a:hover { color: var(--accent-hover); }
   left: 10%;
   width: 15%;
   aspect-ratio: 1;
-  background: #eff1f2 url("images/j-tour/icon.png") center / 84% auto no-repeat;
+  background: #eff1f2 url("../assets/j-tour/icon.png") center / 84% auto no-repeat;
   border-radius: 24%;
   box-shadow: 0 3px 12px rgb(0 0 0 / 20%);
 }

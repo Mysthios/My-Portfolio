@@ -1,4 +1,4 @@
-// Simulasi lokal. Edit daftar destinasi di blok J-Tour dalam content.js.
+// Simulasi lokal. Edit daftar destinasi di blok J-Tour dalam data/content.js.
 function createJTourPreview({ places }) {
   const dialog = document.getElementById("j-tour-preview");
   const scroll = dialog.querySelector(".tour-scroll");

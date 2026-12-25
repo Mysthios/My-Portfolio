@@ -1,4 +1,4 @@
-// project.html membaca satu proyek dari content.js berdasarkan ID di URL.
+// project.html membaca satu proyek dari data/content.js berdasarkan ID di URL.
 const viewer = document.getElementById("image-viewer");
 const viewerImage = viewer.querySelector("img");
 const scaleButton = document.getElementById("viewer-scale");

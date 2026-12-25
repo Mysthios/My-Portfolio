@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Portfolio project case study.">
     <title>Project | Portfolio</title>
-    <link rel="stylesheet" href="styles.css?v=11">
-    <link rel="stylesheet" href="j-tour-preview.css?v=4">
-    <link rel="stylesheet" href="preview.css?v=5">
-    <link rel="stylesheet" href="lawtionary-preview.css?v=2">
+    <link rel="stylesheet" href="shared/styles.css?v=11">
+    <link rel="stylesheet" href="previews/j-tour/preview.css?v=4">
+    <link rel="stylesheet" href="previews/ticle/preview.css?v=5">
+    <link rel="stylesheet" href="previews/lawtionary/preview.css?v=2">
     <script src="vendor/anime.umd.min.js" defer></script>
-    <script src="content.js?v=19" defer></script>
-    <script src="app.js?v=3" defer></script>
-    <script src="preview.js?v=5" defer></script>
-    <script src="lawtionary-data.js?v=1" defer></script>
-    <script src="lawtionary-preview.js?v=3" defer></script>
-    <script src="j-tour-preview.js?v=2" defer></script>
-    <script src="j-tour-examples.js?v=2" defer></script>
-    <script src="project.js?v=16" defer></script>
+    <script src="data/content.js?v=19" defer></script>
+    <script src="shared/app.js?v=3" defer></script>
+    <script src="previews/ticle/preview.js?v=5" defer></script>
+    <script src="previews/lawtionary/data.js?v=1" defer></script>
+    <script src="previews/lawtionary/preview.js?v=3" defer></script>
+    <script src="previews/j-tour/preview.js?v=2" defer></script>
+    <script src="previews/j-tour/examples.js?v=2" defer></script>
+    <script src="pages/project.js?v=16" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -27,7 +27,7 @@
         <p class="container">Enable JavaScript to view the project.</p>
       </noscript>
 
-      <!-- Template untuk semua proyek. Edit data studi kasus di content.js. -->
+      <!-- Template untuk semua proyek. Edit data studi kasus di data/content.js. -->
       <article class="container project-detail" aria-labelledby="project-heading">
         <div class="case-header">
           <div>
@@ -70,7 +70,7 @@
 
     <dialog id="j-tour-preview" lang="id" aria-label="Pratinjau J-Tour">
       <header>
-        <img src="images/j-tour/icon.png" alt="">
+        <img src="assets/j-tour/icon.png" alt="">
         <strong>J-Tour</strong>
         <span>Data contoh</span>
         <form method="dialog"><button type="submit">Tutup</button></form>
@@ -124,7 +124,7 @@
 
     <dialog id="law-preview" lang="id" aria-label="Pratinjau Lawtionary">
       <header class="law-header">
-        <img src="images/lawtionary-logo.png" alt="">
+        <img src="assets/lawtionary/logo.png" alt="">
         <strong>Lawtionary</strong>
         <span>Simulasi · Dokumen uji</span>
         <button type="button" id="law-reset">Reset</button>

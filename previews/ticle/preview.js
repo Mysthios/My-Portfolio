@@ -13,7 +13,7 @@ function makePreviewButton(dialog, open) {
   };
 }
 
-// Simulasi web dari data Ticle di content.js. Semua artikel dibaca secara lokal.
+// Simulasi web dari data Ticle di data/content.js. Semua artikel dibaca secara lokal.
 function createAppPreview(demo) {
   const dialog = document.getElementById("app-preview");
   const feed = dialog.querySelector(".preview-feed");

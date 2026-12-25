@@ -1,6 +1,6 @@
 // Ganti data di file ini, simpan, lalu refresh halaman di browser.
-// Taruh foto dan screenshot di folder images/. Isi src dengan path seperti
-// "images/foto-baru.webp" dan alt dengan deskripsi singkat isi gambarnya.
+// Taruh foto dan screenshot di folder assets/ sesuai proyek. Isi src dengan path seperti
+// "assets/profile/foto-baru.webp" dan alt dengan deskripsi singkat isi gambarnya.
 // Kalau foto diganti dengan nama yang sama, naikkan angka ?v=2 di src agar browser memuat versi baru.
 const portfolioContent = {
   profile: {
@@ -8,7 +8,7 @@ const portfolioContent = {
     name: "Mochammad Athar Humam Ghazanfar",
     shortName: "Athar Humam",
     photo: {
-      src: "images/athar-portrait.webp",
+      src: "assets/profile/athar-portrait.webp",
       alt: "Athar Humam",
     },
     // Tambahkan satu string untuk setiap paragraf pada bagian About Me.
@@ -41,7 +41,7 @@ const portfolioContent = {
       // Preview interaktif. Ubah judul, nama penulis, foto, dan isi artikel di sini.
       // Satu string per paragraf. Urutan artikel mengikuti urutan di bawah ini.
       demo: {
-        cover: "images/ticle-discover.webp?v=2",
+        cover: "assets/ticle/discover.webp?v=2",
         insight: "On an iPhone 17 Pro, the same headline took four lines in the feed and three in the article. Moving the photo below the title made room for larger type.",
         // readTime dalam menit. Angka 13 mengikuti data contoh di aplikasi.
         articles: [
@@ -49,7 +49,7 @@ const portfolioContent = {
             "author": "Hiraka D. Temaram",
             "title": "Make a Graphic Card is Easy",
             "deck": "A deep dive into GPU architecture for beginners.",
-            "src": "images/ticle/graphic.webp",
+            "src": "assets/ticle/graphic.webp",
             "paragraphs": [
               "Building a graphics card sounds intimidating, but at its core, it’s just a machine specialized in doing lots of calculations at once.",
               "GPUs are designed around parallel processing. Unlike CPUs, which focus on sequential tasks, GPUs split workloads into thousands of smaller jobs. This makes them ideal for rendering images, simulating physics, and training AI models.",
@@ -65,7 +65,7 @@ const portfolioContent = {
             "author": "Soeparman",
             "title": "Kiat Kiat COD Biawak di Bojong Gede",
             "deck": "Agar tidak tertipu dengan kualitas biawak.",
-            "src": "images/ticle/biawak.webp",
+            "src": "assets/ticle/biawak.webp",
             "paragraphs": [
               "Membeli biawak lewat COD memang punya tantangan tersendiri. Tidak semua penjual jujur soal kondisi hewan yang dijual.",
               "Hal pertama yang wajib diperhatikan adalah kondisi kulit. Pastikan sisik terlihat sehat, tidak ada luka, dan warna tubuh konsisten.",
@@ -81,7 +81,7 @@ const portfolioContent = {
             "author": "Alexander Christopper",
             "title": "A Goose Chased Me in a Parking Lot and Somehow It Changed My Life",
             "deck": "A story about fear, enlightenment, and the fragile illusion of control.",
-            "src": "images/ticle/goose.webp",
+            "src": "assets/ticle/goose.webp",
             "paragraphs": [
               "It started like any normal Tuesday. I was walking to my car, coffee in hand, when I made eye contact with a goose.",
               "That was my mistake.",
@@ -97,7 +97,7 @@ const portfolioContent = {
             "author": "Xiao Gyu",
             "title": "I Ate Instant Noodles Raw for a Week and Now I Can Hear Colors",
             "deck": "A culinary experiment that ended in either enlightenment or severe dehydration.",
-            "src": "images/ticle/noodles.webp",
+            "src": "assets/ticle/noodles.webp",
             "paragraphs": [
               "It began as a joke. Crunchy noodles, straight from the packet, seasoning sprinkled on top like some cursed snack.",
               "Day one felt normal. By day three, I started craving boiling water but refused to use it out of principle.",
@@ -113,7 +113,7 @@ const portfolioContent = {
             "author": "Soeherman",
             "title": "How to Become an NPD in Your Own Life",
             "deck": "Wake up, eat, sigh dramatically, repeat until the plot thickens.",
-            "src": "images/ticle/npd.webp",
+            "src": "assets/ticle/npd.webp",
             "paragraphs": [
               "Every main character needs a little drama, and sometimes that main character is you.",
               "Start your day by staring out the window like you’ve survived three wars, even if you just woke up.",
@@ -129,15 +129,15 @@ const portfolioContent = {
       },
       covers: [
         {
-          src: "images/ticle-people.webp?v=2",
+          src: "assets/ticle/people.webp?v=2",
           alt: "Ticle's People screen",
         },
         {
-          src: "images/ticle-discover.webp?v=2",
+          src: "assets/ticle/discover.webp?v=2",
           alt: "Ticle's Discover feed",
         },
         {
-          src: "images/ticle-article.webp?v=2",
+          src: "assets/ticle/article.webp?v=2",
           alt: "An article open in Ticle",
         },
       ],
@@ -177,7 +177,7 @@ const portfolioContent = {
             "For the screenshots, I used the same sample story in all four screens. “A Goose Chased Me in a Parking Lot and Somehow It Changed My Life” has a setup and a payoff. The words that disappear matter just as much as the number of lines.",
           ],
           // Setiap contoh punya gambar, caption, penjelasan, dan potongan kode.
-          // Ganti src dengan nama file di images/. Tulis kode Swift di antara
+          // Ganti src dengan nama file di assets/ticle/. Tulis kode Swift di antara
           // tanda backtick pada source. file adalah nama file yang tampil di atas kode.
           examples: [
             {
@@ -187,7 +187,7 @@ const portfolioContent = {
                 "The headline uses bold Title 2. Both the deck and the story use Body, with a quieter color for the deck. In the editor, the long headline runs out of room after “Parking…”. I’d give the headline field room to wrap so writers can review the whole title while editing.",
               ],
               image: {
-                src: "images/ticle-editor.webp",
+                src: "assets/ticle/editor.webp",
                 alt: "Ticle editor with the goose headline and deck cut off on single lines above the opening paragraphs.",
                 caption: "Editor · Bold Title 2",
               },
@@ -205,7 +205,7 @@ const portfolioContent = {
                 "The preview made a useful trade-off visible. The writer can see how much fits in a compact card, while the public feed gives the title more space.",
               ],
               image: {
-                src: "images/ticle-story-preview.webp?v=2",
+                src: "assets/ticle/story-preview.webp?v=2",
                 alt: "Story Preview with the goose story beside a thumbnail. The title ends partway through the word Somehow.",
                 caption: "Story Preview · Headline, two lines",
               },
@@ -226,7 +226,7 @@ const portfolioContent = {
                 "That extra height has a cost. A long headline pushes the next story further down the feed. I chose to spend the space on the title because it carries the main reason to open the article.",
               ],
               image: {
-                src: "images/ticle-discover.webp?v=2",
+                src: "assets/ticle/discover.webp?v=2",
                 alt: "Three cards in Discover. The third shows the full goose headline in four lines and a shortened deck.",
                 caption: "Discover · Title 2, four lines in this example",
               },
@@ -252,7 +252,7 @@ Text(article.subheadline)
                 "The prototype still uses a fixed photo caption. That’s why the picture of a goose says “How GPUs are made”. I’d make the caption part of the article data so it can describe the actual image.",
               ],
               image: {
-                src: "images/ticle-article.webp?v=2",
+                src: "assets/ticle/article.webp?v=2",
                 alt: "The full goose headline spans three lines above the deck, reading time, photograph, and opening paragraphs.",
                 caption: "Article Detail · Title 1, three lines",
               },
@@ -297,7 +297,7 @@ Text(viewModel.article.subheadline)
                 "For responses, I kept Body at its normal line height. The shorter messages sit close to the author’s name and reply controls. I could keep the same text style in both places and adjust spacing for the way each one is read.",
               ],
               image: {
-                src: "images/ticle-comments.webp",
+                src: "assets/ticle/comments.webp",
                 alt: "Responses sheet with a two-line comment, author name above, and reply controls below.",
                 caption: "Responses · Body with normal line height",
               },
@@ -341,12 +341,12 @@ Text(viewModel.article.subheadline)
           // Pakai images untuk perbandingan. Setiap gambar punya alt dan caption sendiri.
           images: [
             {
-              src: "images/ticle-discover.webp?v=2",
+              src: "assets/ticle/discover.webp?v=2",
               alt: "Default Discover feed with the second title on two lines and the reading time on one line.",
               caption: "Large (default) · The second title takes two lines. The reading time fits on one.",
             },
             {
-              src: "images/ticle-discover-ax1.webp",
+              src: "assets/ticle/discover-ax1.webp",
               alt: "Discover at Accessibility 1. The second title takes three lines, the deck ends in an ellipsis, and the reading time wraps beside the bookmark.",
               caption: "Accessibility 1 · The second title takes three lines. The reading time wraps beside the bookmark.",
             },
@@ -371,7 +371,7 @@ Text(viewModel.article.subheadline)
                 "The People picker uses a single caption line under each avatar. The selected name gets a heavier weight and a ring around the avatar. “Alexander Christopper” becomes “Alexande…” in the picker. The full name appears just below in Headline, above the same article card I used in Discover.",
               ],
               image: {
-                src: "images/ticle-people.webp?v=2",
+                src: "assets/ticle/people.webp?v=2",
                 alt: "People picker with a shortened author label above the full name Alexander Christopper and his story.",
                 caption: "People · Caption in the picker, Headline below",
               },
@@ -390,7 +390,7 @@ Text(viewModel.article.subheadline)
                 "My full name takes two lines next to the avatar. I gave it bold Title 2 and used Caption for the follower counts. The smaller “Profile” label in the toolbar uses Headline, leaving the strongest emphasis on the person.",
               ],
               image: {
-                src: "images/ticle-profile.webp?v=2",
+                src: "assets/ticle/profile.webp?v=2",
                 alt: "Profile with Mochammad Athar Humam Ghazanfar on two lines and follower counts in smaller text.",
                 caption: "Profile · Title 2 for the name",
               },
@@ -426,13 +426,13 @@ Text(viewModel.article.subheadline)
       techStack: ["Swift", "SwiftUI", "ARKit", "RealityKit", "Reality Composer Pro"],
       // Ganti src dengan video MP4 baru. poster adalah gambar sebelum video diputar.
       tutorial: {
-        src: "videos/deskscape-guide.mp4?v=4",
-        poster: "images/deskscape-setup.webp",
+        src: "assets/deskscape/guide.mp4?v=4",
+        poster: "assets/deskscape/setup.webp",
       },
       // Gambar pertama tampil di kartu Home dan pembuka proyek.
       covers: [
         {
-          src: "images/deskscape-setup.webp",
+          src: "assets/deskscape/setup.webp",
           alt: "Deskscape on iPad showing a virtual iMac, keyboard, and mouse on a green grid over a real desk.",
         },
       ],
@@ -462,7 +462,7 @@ Text(viewModel.article.subheadline)
           },
           images: [
             {
-              src: "images/deskscape-catalog.webp",
+              src: "assets/deskscape/catalog.webp",
               alt: "Directory Studio showing monitors and laptops next to an iMac and Magic Keyboard on a marked desk.",
               caption: "Selecting the Magic Keyboard in Directory Studio",
             },
@@ -493,7 +493,7 @@ Text(viewModel.article.subheadline)
           ],
           images: [
             {
-              src: "images/deskscape-grid.webp",
+              src: "assets/deskscape/grid.webp",
               alt: "A green rectangular grid over the scanned desk, ready for a product to be placed.",
               caption: "The calibrated desk before any equipment is placed",
             },
@@ -515,12 +515,12 @@ let flatPos = SIMD3<Float>(focusPos.x, targetY, focusPos.z)`,
           ],
           images: [
             {
-              src: "images/deskscape-ar.webp",
+              src: "assets/deskscape/ar.webp",
               alt: "A virtual laptop with move, rotate, and delete controls above it and the workspace measurements in the lower right.",
               caption: "A laptop layout with the adjustment controls visible",
             },
             {
-              src: "images/deskscape-setup.webp",
+              src: "assets/deskscape/setup.webp",
               alt: "A virtual iMac, keyboard, and mouse in the same workspace, with controls next to the mouse.",
               caption: "Testing the space left around a desktop setup",
             },
@@ -547,12 +547,12 @@ let flatPos = SIMD3<Float>(focusPos.x, targetY, focusPos.z)`,
       platform: "macOS",
       description: "We built Lawtionary to speed up legal research. I worked on the macOS interface for its legal dictionary and contract editor.",
       role: "Front-end Developer · macOS",
-      // Dokumen contoh dan glosarium ada di lawtionary-data.js.
+      // Dokumen contoh dan glosarium ada di previews/lawtionary/data.js.
       demo: { type: "lawtionary" },
       techStack: ["Swift", "SwiftUI", "AppKit"],
       covers: [
         {
-          src: "images/lawtionary-document.webp",
+          src: "assets/lawtionary/document.webp",
           alt: "Lawtionary showing a contract with highlighted passages and review suggestions beside the text.",
         },
       ],
@@ -589,7 +589,7 @@ let flatPos = SIMD3<Float>(focusPos.x, targetY, focusPos.z)`,
           preview: "editor",
           images: [
             {
-              src: "images/lawtionary-document.webp",
+              src: "assets/lawtionary/document.webp",
               alt: "A contract in Lawtionary with highlighted text, document navigation, and a panel of suggested edits.",
               caption: "A review session in the macOS app",
             },
@@ -645,7 +645,7 @@ case "txt", "":
           preview: "dictionary",
           images: [
             {
-              src: "images/lawtionary-reference.webp",
+              src: "assets/lawtionary/reference.webp",
               alt: "The Lawtionary glossary entry for Cadangan Strategis Energi, with a definition, legal reference, and related terms.",
               caption: "A glossary entry with its legal source",
             },
@@ -672,28 +672,28 @@ case "txt", "":
       role: "Project Manager · Flutter Developer",
       techStack: ["Flutter", "Dart", "Express", "Firebase"],
       // Ikon di halaman detail. Foto kartu utama tetap di covers.
-      detailIcon: { src: "images/j-tour/icon.png", alt: "J-Tour app icon" },
+      detailIcon: { src: "assets/j-tour/icon.png", alt: "J-Tour app icon" },
       // Screenshot asli Flutter dari simulator iPhone 17 Pro. Ganti src, alt, dan caption di sini.
       screenshots: [
         {
-          src: "images/j-tour/screen-explore.png",
+          src: "assets/j-tour/screen-explore.png",
           alt: "J-Tour’s Explore screen shows a search field, category filters, and destinations in Jember.",
           caption: "Explore Jember",
         },
         {
-          src: "images/j-tour/screen-papuma.png",
+          src: "assets/j-tour/screen-papuma.png",
           alt: "The Papuma Beach page shows a photo, a bookmark, visitor information, and directions.",
           caption: "Papuma Beach",
         },
         {
-          src: "images/j-tour/screen-saved.png",
+          src: "assets/j-tour/screen-saved.png",
           alt: "The saved list contains Papuma Beach and Tancak Waterfall.",
           caption: "Saved places",
         },
       ],
       covers: [
         {
-          src: "images/j-tour/cover.png",
+          src: "assets/j-tour/cover.png",
           alt: "Sunset over the rocks at Papuma Beach, with the J-Tour bookmark control.",
         },
       ],
@@ -718,19 +718,19 @@ case "txt", "":
           {
             name: "Pantai Papuma",
             category: "Pantai",
-            photo: "images/j-tour/papuma.jpg",
+            photo: "assets/j-tour/papuma.jpg",
             description: "Papuma adalah singkatan dari Pasir Putih Malikan. Di pantai ini, gugusan batu karang menjulang di antara ombak dan pasir putih.",
           },
           {
             name: "Air Terjun Tancak",
             category: "Air Terjun",
-            photo: "images/j-tour/tancak.jpg",
+            photo: "assets/j-tour/tancak.jpg",
             description: "Air terjun ini mengalir dari tebing yang dikelilingi pepohonan. Dari bawah, kamu bisa melihat air jatuh di antara bebatuan.",
           },
           {
             name: "Teluk Love",
             category: "Pantai",
-            photo: "images/j-tour/teluk-love.jpg",
+            photo: "assets/j-tour/teluk-love.jpg",
             description: "Dari atas bukit, garis pantai Teluk Love membentuk lengkungan seperti hati. Pemandangannya menghadap ke laut selatan Jember.",
           },
         ],
