@@ -220,7 +220,6 @@ const portfolioContent = {
             },
             {
               heading: "Choosing what to read",
-              preview: "feed",
               paragraphs: [
                 "In Discover, the reader is comparing several stories at once. I gave the title bold Title 2 and let it grow vertically. The goose story takes four lines here, so the whole punchline survives. The deck gets one line, and the author, date, and reading time sit in smaller caption text.",
                 "That extra height has a cost. A long headline pushes the next story further down the feed. I chose to spend the space on the title because it carries the main reason to open the article.",
@@ -246,7 +245,6 @@ Text(article.subheadline)
             },
             {
               heading: "Opening the article",
-              preview: "goose",
               paragraphs: [
                 "Once the reader opens a story, the title has the whole width of the page. I used SwiftUI’s .title, which corresponds to Title 1. Even at the larger size, the same headline fits in three lines because the photo now sits below it. The full deck is visible too.",
                 "The prototype still uses a fixed photo caption. That’s why the picture of a goose says “How GPUs are made”. I’d make the caption part of the article data so it can describe the actual image.",
@@ -343,8 +341,6 @@ Text(viewModel.article.subheadline)
         },
         {
           id: "dynamic-type",
-          // preview membuka demo di ukuran besar, feed, atau id artikel tertentu.
-          preview: "large",
           heading: "Testing the feed with larger text",
           summary: "At Accessibility 1, the second title grew to three lines. The time wrapped and the bookmark stayed visible, but the one-line summary lost more words.",
           paragraphs: [
@@ -576,7 +572,6 @@ let flatPos = SIMD3<Float>(focusPos.x, targetY, focusPos.z)`,
         },
       ],
       // Isi studi kasus. Setiap summary bisa dibuka untuk membaca cerita lengkapnya.
-      // preview: "editor" membuka dokumen, sedangkan "dictionary" membuka kamus.
       sections: [
         {
           id: "purpose",
@@ -599,18 +594,86 @@ let flatPos = SIMD3<Float>(focusPos.x, targetY, focusPos.z)`,
         {
           id: "development",
           heading: "My role in the macOS interface",
-          summary: "I worked on the early dictionary and editor screens in SwiftUI and AppKit. My teammates handled the AI and legal search. My next challenge was keeping a clause in context as someone edited it.",
+          summary: "I built an early SwiftUI layout that let readers switch between the dictionary and the editor. I also worked on the toolbar and the AppKit text view. My teammates handled AI and legal search.",
           paragraphs: [
-            "I built early versions of the document editor, its toolbar, and the glossary screens. Later, I worked on how Word documents opened in the editor and how the text behaved while someone was making changes.",
+            "Our early version put Dictionary and Suggestion in a sidebar. Selecting a tool changed the detail view. That gave us a starting point for linking legal research with drafting.",
             "The team refined the interface as we went. In the current editor, the document list sits on the left, the contract stays in the middle, and the review panel sits on the right. A reviewer can select a highlighted phrase, read the reason for the suggestion, then accept it or leave the wording as it is.",
-            "In the browser preview, click “ditanda tangani” in the first document and choose Terima. The text changes to “ditandatangani”. The demo uses local spelling rules and four sample contracts from our app.",
+            "For example, the editor highlights “ditanda tangani” and suggests “ditandatangani”. Selecting Terima applies the correction in the document.",
           ],
-          preview: "editor",
           images: [
             {
               src: "assets/lawtionary/document.webp",
               alt: "A contract in Lawtionary with highlighted text, document navigation, and a panel of suggested edits.",
               caption: "A review session in the macOS app",
+            },
+          ],
+          examples: [
+            {
+              heading: "Switching between tools",
+              paragraphs: ["I used NavigationSplitView to connect the sidebar selection to the detail pane. Dictionary opened the lookup screen. Suggestion showed the toolbar and a TextEditor bound to the document. In the current app, the dictionary opens from the dashboard."],
+              image: {
+                src: "assets/lawtionary/sidebar.png",
+                alt: "The original macOS editor with Dictionary and Suggestion in the sidebar.",
+                caption: "The early editor with a sample contract",
+              },
+              code: {
+                file: "DocumentEditorView.swift",
+                commit: "https://github.com/MorpKnight/AMT/commit/93dffba4f3b9df3fc1eb24aebec738f787add2d3",
+                source: `NavigationSplitView {
+        EditorSidebar(selection: $selectedSidebarItem)
+    } detail: {
+        VStack(spacing: 0) {
+            if selectedSidebarItem == .suggestion || selectedSidebarItem == nil {
+                EditorToolbar(documentTitle: $documentTitle)
+                Divider()
+            }
+
+            switch selectedSidebarItem {
+            case .dictionary:
+                DictionaryView()
+            case .suggestion, .none:
+                TextEditor(text: $document.text)
+                    .font(.body)
+                    .scrollContentBackground(.visible)
+            }
+        }
+    }
+}`,
+              },
+            },
+            {
+              heading: "Undo and redo in the toolbar",
+              paragraphs: ["In the September build, I connected the toolbar and keyboard shortcuts to the same pending actions. The AppKit editor reported whether undo or redo was available, so SwiftUI could disable each button when there was nothing to restore. The team later revised these controls."],
+              image: {
+                src: "assets/lawtionary/toolbar.png",
+                alt: "The original toolbar with Undo enabled and Redo disabled.",
+                caption: "The September toolbar with Undo available",
+              },
+              code: {
+                file: "EditorToolbar.swift",
+                commit: "https://github.com/MorpKnight/AMT/commit/2379c8258911d684db8173cd4d100e7901d1fbe6",
+                source: `private var historyGroup: some View {
+    HStack(spacing: 2) {
+        toolbarIconButton(
+            systemName: "arrow.uturn.backward",
+            help: "Undo (⌘Z)",
+            isEnabled: viewModel.canUndo
+        ) {
+            viewModel.pendingAction = .undo
+        }
+        .keyboardShortcut("z", modifiers: .command)
+        toolbarIconButton(
+            systemName: "arrow.uturn.forward",
+            help: "Redo (⇧⌘Z)",
+            isEnabled: viewModel.canRedo
+        ) {
+            viewModel.pendingAction = .redo
+        }
+        .keyboardShortcut("z", modifiers: [.command, .shift])
+    }
+    .toolbarGroupStyle()
+}`,
+              },
             },
           ],
         },
@@ -650,14 +713,19 @@ case "txt", "":
             "Once the document opened with its formatting intact, I ran into a problem halfway through a contract. Typing updated the text in AppKit, which then sent the change back to SwiftUI. SwiftUI could ask the editor to render that same text again. Replacing the text storage at that point reset the scroll position.",
             "I added a check before replacing the content. If the text and its formatting already match, the editor keeps the existing text view and updates the controls. The reader can continue from the same clause.",
           ],
-          illustration: "reading-position",
+          images: [
+            {
+              src: "assets/lawtionary/document.webp",
+              alt: "The contract editor showing the document, page controls, and review sidebar.",
+              caption: "The editor keeps the clause in view during review.",
+            },
+          ],
           code: {
             file: "HighlightedDocumentTextEditor.swift",
+            commit: "https://github.com/MorpKnight/AMT/commit/2379c8258911d684db8173cd4d100e7901d1fbe6",
             source: `if rendered.isEqual(to: textView.attributedString()) {
-    DispatchQueue.main.async { [weak self] in
-        self?.publishHistoryState()
-        self?.pushFormattingState()
-    }
+    publishHistoryState()
+    pushFormattingState()
     return
 }`,
           },
@@ -665,16 +733,75 @@ case "txt", "":
         {
           id: "glossary",
           heading: "Tracing a term to its source",
-          summary: "Once readers could edit a clause in place, they still needed to check what its terms meant. On the early screens I worked on, readers could see which law and article defined a term and explore related entries.",
+          summary: "Once readers could edit a clause in place, they still needed to check what its terms meant. I built the search field and early definition cards so readers could check the legal source and follow related terms.",
           paragraphs: [
-            "The dictionary gave readers a way to check a term against its legal source. In the preview, search for “Cadangan Strategis Energi” to see its definition alongside Article 1 of Law No. 30 of 2007 and links to related terms.",
+            "The dictionary gave readers a way to check a term against its legal source. The entry for “Cadangan Strategis Energi” shows its definition alongside Article 1 of Law No. 30 of 2007 and links to related terms.",
           ],
-          preview: "dictionary",
           images: [
             {
               src: "assets/lawtionary/reference.webp",
               alt: "The Lawtionary glossary entry for Cadangan Strategis Energi, with a definition, legal reference, and related terms.",
               caption: "A glossary entry with its legal source",
+            },
+          ],
+          examples: [
+            {
+              heading: "One lookup, two ways to start",
+              paragraphs: ["I bound the field to searchText. Pressing Return or clicking the magnifying glass called the same lookup method. The view model then determined whether to show the search screen or the entry."],
+              image: {
+                src: "assets/lawtionary/lookup.png",
+                alt: "The original lookup field and popular legal terms.",
+                caption: "The August glossary search screen",
+              },
+              code: {
+                file: "DictionaryView.swift",
+                commit: "https://github.com/MorpKnight/AMT/commit/338274635d98f67b3bb9deb5bee280b37d6dbb2e",
+                source: `TextField("Telusuri glosarium hukum...", text: $viewModel.searchText)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 14))
+                    .onSubmit {
+                        viewModel.lookupCurrentText()
+                    }
+
+                Button(action: {
+                    viewModel.lookupCurrentText()
+                }) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 14))
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)`,
+              },
+            },
+            {
+              heading: "Following a related term",
+              paragraphs: ["I placed the legal reference under the definition. When an entry had related terms, I displayed them under Lihat Juga. Each chip triggered a lookup for that term, so readers could continue without typing a new query."],
+              image: {
+                src: "assets/lawtionary/entry.png",
+                alt: "The Jaksa entry with definitions, legal references, and related terms.",
+                caption: "The early Jaksa entry with related terms under Lihat Juga",
+              },
+              code: {
+                file: "DictionaryDetailView.swift",
+                commit: "https://github.com/MorpKnight/AMT/commit/338274635d98f67b3bb9deb5bee280b37d6dbb2e",
+                source: `if !entry.seeAlso.isEmpty {
+    VStack(alignment: .leading, spacing: 12) {
+        Text("Lihat Juga")
+            .font(.system(size: 14, weight: .bold))
+            .foregroundStyle(sectionHeaderColor)
+
+        // Chips Flow / Row
+        HStack(spacing: 10) {
+            ForEach(entry.seeAlso, id: \.self) { term in
+                SeeAlsoChip(term: term) {
+                    viewModel.lookupTerm(term)
+                }
+            }
+        }
+    }
+    .padding(.top, 8)
+}`,
+              },
             },
           ],
         },
@@ -727,20 +854,6 @@ case "txt", "":
       // Data contoh untuk Try preview. Ganti foto, kategori, dan deskripsi di sini.
       demo: {
         type: "j-tour",
-        // Contoh rute OSRM Ambulu–Papuma. Titik berupa piksel pada bidang peta 512 × 512.
-        route: {
-          distance: "13,0 km",
-          duration: "20 menit",
-          points: [
-            [401.4, 81.6], [401.1, 83.5], [403.5, 84.1], [400.1, 96.7],
-            [397.0, 165.7], [390.0, 165.5], [382.2, 182.4], [370.5, 183.6],
-            [350.2, 199.9], [340.3, 231.1], [341.3, 242.3], [338.5, 250.5],
-            [334.4, 249.3], [309.3, 265.0], [305.9, 271.9], [303.7, 284.8],
-            [297.2, 287.3], [278.6, 289.2], [271.7, 288.1], [269.3, 302.5],
-            [272.3, 306.5], [265.0, 310.0], [261.1, 308.6], [255.7, 313.4],
-            [257.1, 317.6], [254.1, 321.3], [252.2, 321.0],
-          ],
-        },
         places: [
           {
             name: "Pantai Papuma",
@@ -768,20 +881,24 @@ case "txt", "":
           id: "purpose",
           heading: "Five requirements, one trip",
           summary: "Our three-person team drew a tourism theme for two courses at the University of Jember. We had to use a camera, a map, live weather, state management, and an API we built ourselves.",
-          // Tiap contoh berisi penjelasan dan potongan kode dari Flutter atau Express.
           paragraphs: [
             "Mobile Programming gave us the technical requirements. In Application Interface Programming, we had to decide how those features would fit together.",
             "We mapped them to a trip through Jember. A visitor could check the weather, choose a destination, follow a route, and leave a photo review. That gave us a reason to connect the screens to our API and manage their state.",
           ],
         },
         {
+          // Gunakan image untuk screenshot di samping setiap contoh kode.
           id: "team",
           heading: "How I split the work and built Home",
           summary: "I split the work between my two teammates, checked in daily, and managed Git. On Home, I used Riverpod to show popular destinations and offer a retry when loading failed.",
           examples: [
             {
               "heading": "Current weather",
-              demo: "weather",
+              image: {
+                src: "assets/j-tour/screen-home.png",
+                alt: "The Home header shows 28°C and cloudy conditions above the destination carousel.",
+                caption: "Home with sample weather data",
+              },
               "paragraphs": [
                 "Geolocator gives us the visitor’s current position. Flutter rounds the coordinates to three decimal places and sends them to our weather endpoint. Express requests the conditions from OpenWeather and returns the temperature, sky conditions, icon, and cloud cover."
               ],
@@ -792,7 +909,11 @@ case "txt", "":
             },
             {
               "heading": "Loading and retrying on Home",
-              demo: "state",
+              image: {
+                src: "assets/j-tour/screen-error.png",
+                alt: "The failed carousel shows the Coba Lagi button.",
+                caption: "The retry action on Home",
+              },
               "paragraphs": [
                 "Home watches placesProvider. While the request runs, the carousel shows a spinner. If the request fails, Coba Lagi calls refreshPlaces. The carousel then shows the highest-rated destinations first."
               ],
@@ -804,7 +925,7 @@ case "txt", "":
           ],
           paragraphs: [
             "We had about two months. I divided the features evenly between my teammates and worked on Home, where visitors could check local weather and browse destinations. I used Riverpod to watch the list of places. For our technical exercise, I filtered the popular list to ratings of 4.5 or higher and sorted it by rating.",
-            "An empty list and a failed request needed different responses. I showed an empty state when no places qualified and a retry button when loading failed. In the preview, select Gagal and tap Coba Lagi to try that flow with sample data.",
+            "An empty list and a failed request needed different responses. I showed an empty state when no places qualified and a retry button when loading failed. The retry button lets visitors request the list again without leaving Home.",
           ],
         },
         {
@@ -814,7 +935,12 @@ case "txt", "":
           examples: [
             {
               "heading": "Map and directions",
-              demo: "map",
+              image: {
+                src: "assets/j-tour/screen-map.png",
+                alt: "A route from Ambulu to Pantai Papuma with a distance of 13 km and a travel time of 20 minutes.",
+                caption: "Ambulu to Papuma",
+                credit: { label: "© OpenStreetMap contributors", url: "https://www.openstreetmap.org/copyright" },
+              },
               "paragraphs": [
                 "Flutter sends the start and end points to OSRM in longitude, latitude order. We reverse each coordinate pair for LatLng. The map uses OpenStreetMap tiles as its base and draws the route on top."
               ],
@@ -826,9 +952,8 @@ case "txt", "":
           ],
           paragraphs: [
             "From Home, visitors could open the full list to narrow their options. Someone who already knows Papuma Beach can search for it by name. Someone who only knows they want to visit the coast can start with Pantai and compare the results.",
-            "In the preview, choose Pantai, open Pantai Papuma, and save it. When you return to the list, Tersimpan gives you a shortlist to revisit.",
+            "A visitor browsing Pantai can open Pantai Papuma and save it. The Tersimpan tab keeps that shortlist available for the next visit.",
           ],
-          preview: "feed",
           images: [
             {
               src: "assets/j-tour/screen-explore.png",
@@ -853,12 +978,15 @@ case "txt", "":
           id: "reviews",
           heading: "A photo for the next visitor",
           summary: "After the trip, a visitor could attach a photo to a review. Our Flutter form sent the photo, rating, and comment to Express so the next visitor could see them together.",
-          preview: "review",
           examplesLabel: "Follow the photo review from the camera to Firestore",
           examples: [
             {
               "heading": "Camera",
-              demo: "camera",
+              image: {
+                src: "assets/j-tour/screen-camera.png",
+                alt: "The photo source sheet offers Kamera and Gallery.",
+                caption: "Choosing a photo source in the review form",
+              },
               "paragraphs": [
                 "Tapping Kamera passes ImageSource.camera to the picker. We ask for an image up to 1,024 pixels on each side. If the visitor takes a photo, setState adds it to the form so they can check it before sending."
               ],
@@ -868,19 +996,12 @@ case "txt", "":
               }
             },
             {
-              "heading": "Our API",
-              demo: "api",
-              "paragraphs": [
-                "The review form calls our Express API with a POST request. Flutter sends the destination ID, rating, and comment as fields. The request also carries the selected image files. Express receives those fields and files together at /api/reviews."
-              ],
-              "code": {
-                "file": "review_service.dart",
-                "source": "return _save('POST', _url, {\n  'placeId': placeId,\n  'rating': '$rating',\n  if (comment != null) 'comment': comment,\n}, images);\n\nfinal request = http.MultipartRequest(method, Uri.parse(path));\nrequest.fields.addAll(fields);\nfor (final file in files ?? <File>[]) {\n  request.files.add(\n    await http.MultipartFile.fromPath(\n      method == 'POST' ? 'images' : 'newImages',\n      file.path,\n    ),\n  );\n}\nreturn request;"
-              }
-            },
-            {
               "heading": "From the form to Riverpod",
-              demo: "review-form",
+              image: {
+                src: "assets/j-tour/screen-form.png",
+                alt: "A five-star rating and a comment in the review form.",
+                caption: "A review ready to submit without a photo",
+              },
               "paragraphs": [
                 "The form checks for a rating and a comment before sending. It passes the current destination and any photos to the review provider. The visitor can also submit a review without a photo."
               ],
@@ -891,7 +1012,11 @@ case "txt", "":
             },
             {
               "heading": "While the upload runs",
-              demo: "review-status",
+              image: {
+                src: "assets/j-tour/screen-sending.png",
+                alt: "The send button is disabled and displays Mengirim while the review is submitted.",
+                caption: "The form during submission",
+              },
               "paragraphs": [
                 "Riverpod sets isSubmitting to true so the form can disable the send button. On success, the new review goes to the top of the list. On failure, the provider records the error and lets the visitor try again."
               ],
@@ -901,31 +1026,49 @@ case "txt", "":
               }
             },
             {
+              "heading": "Our API",
+              image: {
+                src: "assets/j-tour/screen-attached.png",
+                alt: "The review form shows the photo, rating, and comment before submission.",
+                caption: "The fields and photo sent to the API",
+              },
+              "paragraphs": [
+                "The review form calls our Express API with a POST request. Flutter sends the destination ID, rating, and comment as fields. The request also carries the selected image files. Express receives those fields and files together at /api/reviews."
+              ],
+              "code": {
+                "file": "review_service.dart",
+                "source": "return _save('POST', _url, {\n  'placeId': placeId,\n  'rating': '$rating',\n  if (comment != null) 'comment': comment,\n}, images);\n\nfinal request = http.MultipartRequest(method, Uri.parse(path));\nrequest.fields.addAll(fields);\nfor (final file in files ?? <File>[]) {\n  request.files.add(\n    await http.MultipartFile.fromPath(\n      method == 'POST' ? 'images' : 'newImages',\n      file.path,\n    ),\n  );\n}\nreturn request;"
+              }
+            },
+            {
               "heading": "Receiving the upload",
-              demo: "review-response",
+              image: {
+                src: "assets/j-tour/screen-reviews.png",
+                alt: "The reviews screen shows a five-star review with a photo.",
+                caption: "A sample review as it appears in the app",
+              },
               "paragraphs": [
                 "Express checks the session before accepting a review. Multer reads up to five files under the images field. The controller takes the author’s identity from the authenticated user and returns the saved review with HTTP 201."
               ],
               "code": {
                 "file": "reviewController.js",
-                "source": "const reviewData = { ...req.body, userId: req.user.uid, userName: req.user.displayName };\nconst files = req.files || [];\nconst newReview = await reviewService.createReview(reviewData, files);\n\nres.status(201).json({\n  success: true,\n  message: 'Review berhasil ditambahkan',\n  data: newReview,\n});"
-              }
-            },
-            {
-              "heading": "Storing the photo and the review",
-              demo: "review-storage",
-              "paragraphs": [
-                "Cloudinary returns a secure URL and a public ID for each upload. Firestore stores those references with the rating and comment. If the write fails, the service attempts to remove the uploaded photos. The service uses one document ID per visitor and destination, so two submissions cannot create duplicate reviews."
-              ],
-              "code": {
-                "file": "reviewService.js",
-                "source": "const result = await uploadToCloudinary(file.buffer);\nimageUrls.push({\n  url: result.secure_url,\n  publicId: result.public_id,\n});\n\nconst newReviewData = {\n  ...parsedData,\n  images: imageUrls,\n  createdAt: FieldValue.serverTimestamp(),\n  updatedAt: FieldValue.serverTimestamp(),\n};\n\n\ntry {\n  await docRef.create(newReviewData);\n} catch (error) {\n  await Promise.allSettled(imageUrls.map((image) => deleteFromCloudinary(image.publicId)));\n  if (error.code === 6) throw new Error('User already reviewed this place');"
-              }
+                "source": "const reviewData = { ...req.body, userId: req.user.uid, userName: req.user.displayName };\nconst files = req.files || [];\nconst newReview = await reviewService.createReview(reviewData, files);\n\nres.status(201).json({\n  success: true,\n  message: 'Review berhasil ditambahkan',\n  data: newReview,\n});",
+              },
+              next: {
+                heading: "Storing the photo and the review",
+                "paragraphs": [
+                  "Cloudinary returns a secure URL and a public ID for each upload. Firestore stores those references with the rating and comment. If the write fails, the service attempts to remove the uploaded photos. The service uses one document ID per visitor and destination, so two submissions cannot create duplicate reviews."
+                ],
+                "code": {
+                  "file": "reviewService.js",
+                  "source": "const result = await uploadToCloudinary(file.buffer);\nimageUrls.push({\n  url: result.secure_url,\n  publicId: result.public_id,\n});\n\nconst newReviewData = {\n  ...parsedData,\n  images: imageUrls,\n  createdAt: FieldValue.serverTimestamp(),\n  updatedAt: FieldValue.serverTimestamp(),\n};\n\n\ntry {\n  await docRef.create(newReviewData);\n} catch (error) {\n  await Promise.allSettled(imageUrls.map((image) => deleteFromCloudinary(image.publicId)));\n  if (error.code === 6) throw new Error('User already reviewed this place');"
+                }
+              },
             }
           ],
           paragraphs: [
-            "In the preview, choose a rating, write a comment, and tap Tambah to attach a sample photo. The browser saves the review locally.",
-            "In the app, Firebase handles sign-in. Our API uploads photos to Cloudinary and stores their references with the review in Firestore. This was where the form and the backend had to agree on the data they exchanged.",
+            "A visitor can add a rating and a comment, then tap Tambah to attach a photo. The form shows the selected image before they submit the review.",
+            "The screenshots show the Flutter app with local sample data. Firebase handles sign-in. Our API uploads photos to Cloudinary and stores their references with the review in Firestore. This was where the form and the backend had to agree on the data they exchanged.",
           ],
           takeaway: "As PM, I learned to look beyond individual tasks. A photo review only works when the form, upload endpoint, and saved record agree on what a review contains.",
         },

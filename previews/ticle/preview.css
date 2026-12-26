@@ -14,7 +14,7 @@
   color: var(--muted);
 }
 
-.with-preview .hero-link, .preview-cover, .example-preview { cursor: pointer; }
+.with-preview .hero-link, .preview-cover { cursor: pointer; }
 
 .preview-cover {
   justify-self: center;
@@ -29,17 +29,6 @@
 .preview-cover img {
   width: 100%;
   border-radius: 1.5rem;
-}
-
-.example-preview {
-  margin-top: 1rem;
-  padding: 0.4rem 0.85rem;
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 2rem;
-  font-size: 0.9rem;
-  font-weight: 550;
 }
 
 /* Area baca terpisah supaya scroll halaman dan scroll aplikasi tidak berebut. */

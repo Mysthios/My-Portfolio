@@ -42,6 +42,12 @@ function renderImage(media) {
   if (media.caption) {
     const caption = document.createElement("figcaption");
     caption.textContent = media.caption;
+    if (media.credit) {
+      const link = document.createElement("a");
+      link.href = media.credit.url;
+      link.textContent = media.credit.label;
+      caption.append(" · ", link);
+    }
     figure.append(caption);
   }
   return figure;
@@ -55,11 +61,19 @@ function renderGallery(images) {
   return gallery;
 }
 
-function renderCode({ file, source }) {
+function renderCode({ file, source, commit }) {
   const figure = document.createElement("figure");
   figure.className = "case-code";
   const caption = document.createElement("figcaption");
   caption.textContent = file;
+  if (commit) {
+    const link = document.createElement("a");
+    link.href = commit;
+    link.textContent = "View commit";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    caption.append(" · ", link);
+  }
 
   const block = document.createElement("pre");
   block.tabIndex = 0;
@@ -76,36 +90,30 @@ function renderCode({ file, source }) {
   return details;
 }
 
-function addPreview(container, screen, previewButton) {
-  if (!screen || !previewButton) return;
-  const labels = { dictionary: "Try glossary", large: "Try larger text", review: "Try writing a review" };
-  const label = labels[screen] || "Try preview";
-  const button = previewButton(screen, label);
-  button.className = "example-preview";
-  container.append(button);
-}
-
 // Satu contoh memasangkan screenshot dengan alasan desain dan kode aslinya.
-function renderExample({ heading, paragraphs, image, code, preview, demo }, previewButton) {
+function renderExample({ heading, paragraphs, image, code, next }) {
   const example = document.createElement("div");
   example.className = "case-example";
   const copy = document.createElement("div");
-  const title = document.createElement("h3");
-  title.textContent = heading;
-  copy.append(title);
-  fillParagraphs(copy, paragraphs);
-  addPreview(copy, preview, previewButton);
-  if (code?.source) copy.append(renderCode(code));
+  // Dua tahap yang menghasilkan layar yang sama bisa berbagi satu screenshot.
+  for (const part of [{ heading, paragraphs, code }, next]) {
+    if (!part) continue;
+    const title = document.createElement("h3");
+    title.textContent = part.heading;
+    copy.append(title);
+    fillParagraphs(copy, part.paragraphs);
+    if (part.code?.source) copy.append(renderCode(part.code));
+  }
 
   example.append(copy);
-  if (demo || image) {
+  if (image) {
     example.classList.add("case-pair");
-    example.append(demo ? createTourExample(demo) : renderImage(image));
+    example.append(renderImage(image));
   }
   return example;
 }
 
-function renderSection({ id, heading, summary, paragraphs, images, examples, examplesLabel, code, illustration, takeaway, links, preview }, previewButton) {
+function renderSection({ id, heading, summary, paragraphs, images, examples, examplesLabel, code, takeaway, links }) {
   const section = document.createElement("section");
   section.className = "case-section";
   if (id) section.id = id;
@@ -129,22 +137,19 @@ function renderSection({ id, heading, summary, paragraphs, images, examples, exa
   }
   if (!summary) section.append(body);
   // Teks dan kode di kiri, galeri di kanan. Di HP urutannya tetap sama.
-  const visual = illustration === "reading-position"
-    ? createReadingPositionExample()
-    : images?.length ? renderGallery(images) : null;
+  const visual = images?.length ? renderGallery(images) : null;
   const copy = visual ? document.createElement("div") : body;
   fillParagraphs(copy, paragraphs);
-  addPreview(copy, preview, previewButton);
   if (code?.source) copy.append(renderCode(code));
   if (visual) {
     const pair = document.createElement("div");
-    pair.className = images?.length ? "case-pair case-pair-gallery" : "case-pair";
+    pair.className = "case-pair case-pair-gallery";
     pair.append(copy, visual);
     body.append(pair);
   }
   // Grup opsional untuk urutan implementasi yang bisa dibuka pembaca.
   if (examples?.length) {
-    const items = examples.map((example) => renderExample(example, previewButton));
+    const items = examples.map(renderExample);
     if (examplesLabel) {
       const group = document.createElement("details");
       group.className = "code-details case-implementation";
@@ -258,7 +263,7 @@ function renderProject(project) {
     document.getElementById("project-details").prepend(gallery);
   }
 
-  const sections = project.sections.map((section) => renderSection(section, previewButton));
+  const sections = project.sections.map(renderSection);
   document.getElementById("case-content").append(...sections);
 
   document.getElementById("project-details").hidden = false;
@@ -276,28 +281,3 @@ const projectId = new URLSearchParams(location.search).get("id");
 const project = projects.find((entry) => entry.id === projectId);
 renderProject(project);
 playEntrance(document.querySelector(".case-header"));
-
-// Ilustrasi posisi baca, memakai teks contoh dan tanpa mengubah dokumen asli.
-function createReadingPositionExample() {
-  const panel = document.createElement("div");
-  panel.className = "reading-example";
-  panel.innerHTML = `
-    <strong>Editing a clause</strong>
-    <div class="clause">
-      <small>Page 4 of 9 · Article 6</small>
-      <p>The parties agree to the terms below.</p>
-    </div>
-    <button type="button">Edit this clause</button>
-    <output></output>`;
-  const button = panel.querySelector("button");
-  const text = panel.querySelector("p");
-  const result = panel.querySelector("output");
-  const original = text.textContent;
-  button.onclick = () => {
-    const edited = text.textContent === original;
-    text.textContent = edited ? "Both parties agree to the terms below." : original;
-    result.textContent = edited ? "The editor stays on page 4." : "";
-    button.textContent = edited ? "Undo edit" : "Edit this clause";
-  };
-  return panel;
-}
