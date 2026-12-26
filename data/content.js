@@ -1074,5 +1074,272 @@ case "txt", "":
         },
       ],
     },
+    // Healthy Guppy. Screenshot Flutter dengan data lokal ada di assets/healthy-guppy/.
+    {
+      id: "healthy-guppy",
+      name: "Healthy Guppy",
+      platform: "Mobile",
+      role: "Mobile Developer",
+      techStack: [
+        "Flutter",
+        "Dart",
+        "Riverpod",
+        "Firebase"
+      ],
+      description: "I built a Flutter app that helps a guppy breeder schedule feedings, check water temperature, and see alerts while he’s on campus.",
+      links: [
+        {
+          label: "View source on GitHub",
+          url: "https://github.com/Mysthios/healthyguppy"
+        }
+      ],
+      covers: [
+        {
+          src: "assets/healthy-guppy/schedules.png",
+          alt: "Weekly feeding schedules"
+        },
+        {
+          src: "assets/healthy-guppy/home.png",
+          alt: "Healthy Guppy dashboard"
+        },
+        {
+          src: "assets/healthy-guppy/edit-schedule.png",
+          alt: "Editing the feeding time"
+        }
+      ],
+      screenshots: [
+        {
+          src: "assets/healthy-guppy/home.png",
+          alt: "Healthy Guppy dashboard with 86 feedings left, a water temperature of 26°C, and the next feeding at 18:00.",
+          caption: "Home with sample readings and the next feeding time"
+        },
+        {
+          src: "assets/healthy-guppy/schedules.png",
+          alt: "Feeding times with weekday labels and switches for active schedules.",
+          caption: "The 08:00 schedule is paused. The other two are active."
+        },
+        {
+          src: "assets/healthy-guppy/notifications.png",
+          alt: "Notification history with a temperature warning and a feeding reminder.",
+          caption: "Alerts and reminders"
+        }
+      ],
+      sections: [
+        {
+          id: "purpose",
+          heading: "Who feeds the fish during class?",
+          summary: "For our Software Development course, we had to find a client in agroindustry. A fellow student raised guppies. While he was in class, who would feed them, check the water, and watch for birds?",
+          paragraphs: [
+            "He could plan a feeding before leaving home. The harder part was knowing what needed his attention while he was away. We focused on three things he could act on from campus. When was the next feeding? Was the water too warm or too cold? Had the equipment detected a possible threat?",
+            "Our team designed an IoT system around a feeder, a temperature sensor, and an ultrasonic bird deterrent. I built the mobile app, including the screens, scheduling logic, Firestore connections, and notifications. The screenshots show the Flutter interface with local sample data."
+          ]
+        },
+        {
+          id: "timeline",
+          heading: "The project timeline",
+          summary: "Our March–June 2025 plan covered feeding and monitoring, then accounts, then hardware integration. I built the Flutter app, including the dashboard and the commands it sent to the feeder.",
+          paragraphs: [
+            "In March, we interviewed the breeder and turned his routine into requirements. Our plan put the first sprint between March 24 and May 21, covering the dashboard, feeding schedules, monitoring, and alerts.",
+            "The second sprint was scheduled for May 29 to June 10. We added sign-in so the app could load the right person’s schedules. From June 10 to 25, the plan called for assembly, integration, and software and hardware tests.",
+            "My first mobile commit was on May 4. I connected Firebase in early May and worked on scheduled notifications by May 24. In June I added account-specific schedules, the feed counter, and monitoring for temperature and pest alerts. My last commit in this version was on June 12."
+          ],
+          images: [
+            {
+              src: "assets/healthy-guppy/login.png",
+              alt: "The Healthy Guppy email and password sign-in screen.",
+              caption: "Account sign-in from the second sprint"
+            }
+          ]
+        },
+        {
+          id: "schedules",
+          heading: "A feeding routine for each account",
+          summary: "The breeder could choose the days and time for each feeding and pause a schedule without deleting it. I used Firebase Authentication to identify the owner and Riverpod to keep the schedule list up to date.",
+          paragraphs: [
+            "The same form handles new and existing schedules. When the breeder edits one, the app fills in its time and selected days. Saving a new schedule records the signed-in user’s ID with the schedule in Firestore.",
+            "The list listens to changes for that account. Switching a schedule off keeps it visible for later, while the next-feeding calculation skips it."
+          ],
+          images: [
+            {
+              src: "assets/healthy-guppy/edit-schedule.png",
+              alt: "The edit dialog shows 12:30 and selected weekdays.",
+              caption: "Editing a weekday feeding at 12:30"
+            }
+          ],
+          code: {
+            file: "firebase_service.dart",
+            commit: "https://github.com/Mysthios/healthyguppy/commit/ee749ba21ff0a2544b390dd2bc58212c5d05f08b",
+            source: `Stream<List<JadwalModel>> getJadwal() {
+  if (_currentUserId == null) {
+    return Stream.value([]);
+  }
+  return _db
+      .collection('jadwal')
+      .where('userId', isEqualTo: _currentUserId)
+      .orderBy('createdAt', descending: false)
+      .snapshots()
+      .map((snapshot) {
+        return snapshot.docs.map((doc) {
+          final data = doc.data();
+          return JadwalModel(
+            id: doc.id,
+            jam: data['jam'],
+            menit: data['menit'],
+            hari: List<String>.from(data['hari']),
+            isActive: data['isActive'] ?? false,
+          );
+        }).toList();
+      });
+}`
+          }
+        },
+        {
+          id: "feeding",
+          heading: "From a scheduled time to a feeder command",
+          summary: "On Home, I showed the next active feeding. While the app’s timer was running, it checked the day and time every minute. A match triggered a pair of commands for the feeder through Firestore.",
+          paragraphs: [
+            "The dashboard checks the remaining times for today first. If none are left, it searches the next seven days. That lets the breeder see the next feeding even after the last one today has passed.",
+            "When a schedule matches, the app updates its feed count and calls the IoT service. The service writes buka, waits three seconds by default, then writes tutup. The app did not verify whether food actually fell."
+          ],
+          images: [
+            {
+              src: "assets/healthy-guppy/home.png",
+              alt: "Healthy Guppy dashboard with 86 feedings left, a water temperature of 26°C, and the next feeding at 18:00.",
+              caption: "Home with sample readings and the next feeding time"
+            }
+          ],
+          code: {
+            file: "jadwal_checker_service.dart",
+            commit: "https://github.com/Mysthios/healthyguppy/commit/2c9379c6b0929197a3288dd66678ed7432fcc3f0",
+            source: `final snapshot = await FirebaseFirestore.instance
+    .collection('jadwal')
+    .where('userId', isEqualTo: _currentUserId)
+    .where('isActive', isEqualTo: true)
+    .get();
+for (var doc in snapshot.docs) {
+  final data = doc.data();
+  final hariList = List.from(data['hari'] ?? []);
+  final jam = data['jam'] ?? 0;
+  final menit = data['menit'] ?? 0;
+  bool isToday = hariList.any(
+    (hari) => hari.toLowerCase() == currentDay.toLowerCase(),
+  );
+  if (isToday && jam == currentHour && menit == currentMinute) {
+    await _kurangiPakanOtomatis();
+    await IoTActionService.triggerPakanSequence();
+    final title = getNotificationTitle();
+    final body = getNotificationBody(jam, menit);
+    await NotificationService.showNotification(
+      title: title,
+      body: body,
+    );
+    await saveNotificationToDatabase(title, body, now);
+  }
+}`
+          }
+        },
+        {
+          id: "stock",
+          heading: "How many feedings are left?",
+          summary: "The breeder still had to refill the dispenser by hand. I showed an estimate in feedings. The counter starts at 130 and drops by one when a schedule triggers.",
+          paragraphs: [
+            "The counter lives on the phone. I used SharedPreferences to keep the value between sessions and limited it to the range from zero to 130. At ten feedings or fewer, the app can warn the breeder to refill.",
+            "After topping up the dispenser, the breeder can reset the count from Home. Since the app subtracts a feeding before the device responds, the estimate can drift if a command fails."
+          ],
+          images: [
+            {
+              src: "assets/healthy-guppy/refill.png",
+              alt: "The feed management sheet offers Reset Sisa Pakan.",
+              caption: "Resetting the estimate after a refill"
+            }
+          ],
+          code: {
+            file: "sisaPakan_provider.dart",
+            commit: "https://github.com/Mysthios/healthyguppy/commit/283dc0d3a989c71bec05cf71d12582e7e3d39adf",
+            source: `final newValue = (state - jumlah).clamp(_minPakan, _maxPakan);
+state = newValue;
+await _saveToPrefs();`
+          }
+        },
+        {
+          id: "temperature",
+          heading: "When a water reading needs attention",
+          summary: "I connected the temperature card to a Firestore stream. At 26°C the card shows green. At 29°C it turns red, and the app can send an alert when the reading changes.",
+          paragraphs: [
+            "Riverpod passes each sensor update to the dashboard. The card uses green from 25°C to 27°C and orange near the edges of the range. The notification service checks a wider band and sends an alert below 24°C or above 28°C.",
+            "The listener compares consecutive readings before requesting an alert. That avoids repeating an identical value. A new reading outside the range can still trigger another warning."
+          ],
+          images: [
+            {
+              src: "assets/healthy-guppy/temperature.png",
+              alt: "The water temperature card shows 29°C in red and the label Terlalu Tinggi.",
+              caption: "A sample reading above the app’s upper limit"
+            }
+          ],
+          code: {
+            file: "suhu_provider.dart",
+            commit: "https://github.com/Mysthios/healthyguppy/commit/283dc0d3a989c71bec05cf71d12582e7e3d39adf",
+            source: `final suhuNotificationProvider = Provider<void>((ref) {
+  final notificationService = ref.watch(notificationServiceProvider);
+  ref.listen<AsyncValue<SuhuData>>(
+    suhuStreamProvider,
+    (previous, next) {
+      next.whenData((suhuData) {
+        if (previous?.value != null &&
+            previous!.value!.suhu != suhuData.suhu) {
+          notificationService.showSuhuAlert(suhuData);
+        }
+      });
+    },
+  );
+});`
+          }
+        },
+        {
+          id: "alerts",
+          heading: "What happened while the breeder was away?",
+          summary: "The app also listened for changes in pest status. I built a notification history so the breeder could review alerts after class.",
+          paragraphs: [
+            "The monitoring provider watches for a change to Hama Terdeteksi. The device handles the physical deterrent. My part was making the detection visible on the phone.",
+            "The history screen orders entries by time, newest first. Looking back at the implementation, I found a gap. The schedule checker writes to notifikasi while the history screen reads notifications. I would test that path end to end and use one collection for both."
+          ],
+          images: [
+            {
+              src: "assets/healthy-guppy/notifications.png",
+              alt: "Two sample notifications show a high temperature alert and a feeding reminder.",
+              caption: "Notification history with sample entries"
+            }
+          ],
+          code: {
+            file: "firebase_service.dart",
+            commit: "https://github.com/Mysthios/healthyguppy/commit/ee749ba21ff0a2544b390dd2bc58212c5d05f08b",
+            source: `Stream<List<NotificationModel>> getNotifications() {
+  return _db
+      .collection('notifications')
+      .orderBy('waktu', descending: true)
+      .snapshots()
+      .map((snapshot) {
+        return snapshot.docs.map((doc) {
+          try {
+            return NotificationModel.fromFirestore(doc);
+          } catch (e) {
+            return null;
+          }
+        }).where((notif) => notif != null).cast<NotificationModel>().toList();
+      });
+}`
+          }
+        },
+        {
+          id: "outcome",
+          heading: "What I would verify next",
+          summary: "Working with a breeder taught me to distinguish a scheduled action from a confirmed result. I would add a response from the feeder before marking a feeding complete or reducing the count.",
+          paragraphs: [
+            "The app checks schedules with a running timer. I would move the timing to the device or a service that can keep running when the app closes, then test what happens if the connection drops during a feeding.",
+            "The most useful result for our client would be a record that tells him whether the feeder actually ran and when he needs to check it in person."
+          ]
+        }
+      ]
+    },
   ],
 };
