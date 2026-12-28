@@ -61,7 +61,7 @@ function renderGallery(images) {
   return gallery;
 }
 
-function renderCode({ file, source, commit }) {
+function codeFigure({ file, source, commit }) {
   const figure = document.createElement("figure");
   figure.className = "case-code";
   const caption = document.createElement("figcaption");
@@ -82,12 +82,54 @@ function renderCode({ file, source, commit }) {
   code.textContent = source;
   block.append(code);
   figure.append(caption, block);
+  return figure;
+}
+
+function renderCode(snippet) {
   const details = document.createElement("details");
   details.className = "code-details";
   const toggle = document.createElement("summary");
-  toggle.textContent = "View code · " + file;
-  details.append(toggle, figure);
+  toggle.textContent = "View code · " + snippet.file;
+  details.append(toggle, codeFigure(snippet));
   return details;
+}
+
+// Tampilkan median dari dua versi dengan skala yang sama.
+function renderComparison({ metric, before, after, file, previous, current }) {
+  const figure = document.createElement("figure");
+  figure.className = "case-comparison";
+  const caption = document.createElement("figcaption");
+  caption.textContent = metric + " · Median time";
+  figure.append(caption);
+
+  const scale = Math.max(before, after);
+  for (const [label, time] of [["Before", before], ["After", after]]) {
+    const row = document.createElement("div");
+    row.className = "comparison-row";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const track = document.createElement("span");
+    track.className = "comparison-track";
+    track.setAttribute("aria-hidden", "true");
+    const bar = document.createElement("span");
+    bar.style.width = (scale ? time / scale * 100 : 0) + "%";
+    track.append(bar);
+    const value = document.createElement("strong");
+    value.textContent = time.toFixed(2) + " ms";
+    row.append(name, track, value);
+    figure.append(row);
+  }
+
+  const details = document.createElement("details");
+  details.className = "code-details comparison-code";
+  const toggle = document.createElement("summary");
+  toggle.textContent = "Compare code · " + file;
+  details.append(toggle,
+    codeFigure({ file: "Before", source: previous }),
+    codeFigure({ file: "After", source: current })
+  );
+  figure.append(details);
+  return figure;
 }
 
 // Satu contoh memasangkan screenshot dengan alasan desain dan kode aslinya.
@@ -113,7 +155,7 @@ function renderExample({ heading, paragraphs, image, code, next }) {
   return example;
 }
 
-function renderSection({ id, heading, summary, paragraphs, images, examples, examplesLabel, code, takeaway, links }) {
+function renderSection({ id, heading, summary, paragraphs, images, examples, examplesLabel, code, takeaway, links, comparison }) {
   const section = document.createElement("section");
   section.className = "case-section";
   if (id) section.id = id;
@@ -140,6 +182,7 @@ function renderSection({ id, heading, summary, paragraphs, images, examples, exa
   const visual = images?.length ? renderGallery(images) : null;
   const copy = visual ? document.createElement("div") : body;
   fillParagraphs(copy, paragraphs);
+  if (comparison) copy.append(renderComparison(comparison));
   if (code?.source) copy.append(renderCode(code));
   if (visual) {
     const pair = document.createElement("div");
@@ -216,6 +259,18 @@ function renderProject(project) {
   if (project) heading.dataset.project = project.id;
   document.getElementById("project-summary").textContent = summary;
   if (!project) return;
+
+  const skills = document.getElementById("project-skills");
+  for (const part of project.skills ?? []) {
+    if (typeof part === "string") {
+      skills.append(part);
+    } else {
+      const emphasis = document.createElement("strong");
+      emphasis.textContent = part.highlight;
+      skills.append(emphasis);
+    }
+  }
+  skills.hidden = !skills.textContent;
 
   document.getElementById("project-platform").textContent = project.platform;
   fillTechStack(document.getElementById("detail-tech"), project.techStack);

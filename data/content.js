@@ -4,21 +4,57 @@
 // Kalau foto diganti dengan nama yang sama, naikkan angka ?v=2 di src agar browser memuat versi baru.
 const portfolioContent = {
   profile: {
-    // Nama lengkap tampil di hero dan tab Home. shortName tampil di tab proyek.
+    // Nama lengkap untuk tab Home. shortName untuk tab proyek. Sapaan dan profesi tampil di samping foto.
     name: "Mochammad Athar Humam Ghazanfar",
     shortName: "Athar Humam",
+    greeting: "Hey, I’m Athar!",
+    role: "Mobile Engineer · Swift & Flutter",
     photo: {
       src: "assets/profile/athar-portrait.webp",
       alt: "Athar Humam",
     },
     // Tambahkan satu string untuk setiap paragraf pada bagian About Me.
     about: [
-      "I'm an entry-level iOS developer with hands-on experience building for iOS, iPadOS, and macOS using Swift. I care about clear, maintainable code and interfaces that feel natural to use.",
+      "I like untangling problems, one thread at a time. When a team discussion gets complicated, I’ll often pause and ask, “Have I got this right?” Then I’ll put the problem in my own words so we can decide what to tackle first.",
+      "I like keeping things light when we’re stuck. A good laugh helps, and then I’m usually the one asking, “What can we try next?”",
+      "The more apps I build, the more curious I get about why someone would need one in the first place.",
+    ],
+    // Tambah atau ubah pengalaman di sini. Link sertifikat boleh dihapus kalau tidak ada.
+    experience: [
+      {
+        title: "Junior iOS Developer",
+        organization: "Apple Developer Academy @ UC, Jakarta · Internship",
+        period: "Mar 2026 – Dec 2026",
+        description: "I was one of more than 100 scholarship recipients selected for the first Apple Developer Academy cohort in Jakarta. Over 10 months, I built reusable SwiftUI components with MVVM and reviewed pull requests with teammates.",
+      },
+      {
+        title: "Mobile Application Developer",
+        organization: "Nusantara Tama · Internship",
+        period: "Aug 2025 – Dec 2025",
+        description: "During my five-month internship, I built Auro, a mobile point-of-sale app, from scratch in Flutter. I used BLoC and Cubit for state management and integrated REST APIs. I also worked with designers and backend developers to add features, fix bugs, and address performance issues in two internal apps.",
+      },
+      {
+        title: "Junior Mobile Programmer Trainee",
+        organization: "BPSDMP KOMINFO Surabaya · VSGA",
+        period: "Jun 2025",
+        description: "Over three days, I completed 24.1 hours of Junior Mobile Programmer training through the Digital Talent Scholarship program. I practiced building interfaces in Flutter and Dart, managing state, and connecting an app to a database.",
+        link: { label: "View certificate", url: "assets/profile/vsga-certificate.jpg" },
+      },
+    ],
+    // Ubah periode kuliah dan catatan pendidikan di sini.
+    education: [
+      {
+        title: "Information Technology",
+        organization: "University of Jember",
+        period: "Aug 2023 – Present",
+        description: "I took a leave of absence to attend the Apple Developer Academy in Jakarta.",
+      },
     ],
     // Link di bagian Contact. Untuk menambah email, gunakan URL "mailto:...".
     links: [
       { label: "GitHub", url: "https://github.com/Mysthios" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/atharhumam" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/atharhumam/" },
+      { label: "Email", url: "mailto:mochammadatharhumamghazanfar@gmail.com" },
     ],
   },
 
@@ -30,8 +66,16 @@ const portfolioContent = {
       id: "ticle",
       name: "Ticle",
       platform: "iOS",
-      // Ringkasan ini tampil di kartu Home dan di awal halaman proyek.
-      description: "I built Ticle in SwiftUI to see how the same headline reads in a preview, a feed, and a full article.",
+      // Untuk perbandingan, isi comparison dengan median dalam ms dan kode sebelum dan sesudah.
+      // skills tampil setelah ringkasan. Tebalkan nama soft skill dengan { highlight: "..." }.
+      // Spasi di akhir dan awal potongan teks ikut tampil.
+      // description tampil di halaman proyek. Tambahkan cardDescription jika kartu Home perlu teks tersendiri.
+      cardDescription: "I built Ticle in SwiftUI to see how the same headline reads in a preview, a feed, and a full article.",
+      description: "I built Ticle in SwiftUI to explore how typography shapes the reading experience.",
+      skills: [
+        { highlight: "Self-directed learning" },
+        " · I compared the same headline across four screens to learn when to use SwiftUI text styles. Moving the photo below the title gave the full headline room to fit in three lines.",
+      ],
       role: "Independent Developer",
       techStack: ["Swift", "SwiftUI"],
       links: [
@@ -415,6 +459,16 @@ Text(viewModel.article.subheadline)
           ],
         },
         {
+          id: "scroll-performance",
+          heading: "How smoothly does the feed scroll?",
+          summary: "In two simulator sessions, the median interval between display callbacks was 16.7 ms. Five of 1,234 intervals exceeded 33.3 ms, all near the point where scrolling reversed.",
+          paragraphs: [
+            "I tested the Release build on an iPhone 17 Pro simulator running iOS 26.5. An automated test scrolled up and down through the five sample articles. A CADisplayLink probe recorded the time between callbacks when the scroll position changed.",
+            "The longest interval was 46.3 ms. These measurements describe callback timing on the simulator. To find out whether readers see a pause, I’d repeat the same gestures on an iPhone and inspect the affected frames with Instruments.",
+            "I also timed the move from a tap to the article body. XCTest took a median of 1.76 seconds to tap the card and find the text. In a separate run, I measured from the end of the tap to SwiftUI’s onAppear callback. The first run took 121.8 ms and the next five had a median of 18.3 ms. That callback can happen before the transition finishes.",
+          ],
+        },
+        {
           id: "lessons",
           heading: "How I choose a text style now",
           summary: "I start with what the reader needs to find first. Then I test the layout with long text and larger Dynamic Type sizes to see what gets lost.",
@@ -429,7 +483,12 @@ Text(viewModel.article.subheadline)
       id: "deskscape",
       name: "Deskscape",
       platform: "iPadOS",
+      cardDescription: "I prepared full-size 3D models and worked with my teammates to test how they behaved on a real desk in AR.",
       description: "We built an AR planner to see how a full-size monitor, keyboard, and mouse would fit on a real desk before moving any equipment.",
+      skills: [
+        { highlight: "Collaboration" },
+        " · I worked with the AR team to check whether the 3D models I integrated fit on a real desk at full scale and responded to taps.",
+      ],
       role: "Programmer · 3D Asset Integration",
       techStack: ["Swift", "SwiftUI", "ARKit", "RealityKit", "Reality Composer Pro"],
       // Ganti src dengan video MP4 baru. poster adalah gambar sebelum video diputar.
@@ -499,6 +558,28 @@ Text(viewModel.article.subheadline)
           },
         },
         {
+          "id": "model-performance",
+          "heading": "Placing the same model twice",
+          "summary": "In a local Mac benchmark, caching cut the median time for a second request for the same model from 203.95 ms to 0.10 ms across 11 assets.",
+          "paragraphs": [
+            "I integrated the full-size 3D assets for the iPad app. Placing a second monitor used to load the asset again and regenerate the shapes that respond to taps. In a later performance review, an AI coding assistant added a cache and ran the benchmark. NSCache now holds one template. A matching request clones the model and its children.",
+            "The app can move an object or tint it red when placement fails. Those changes should stay with that object. The system can evict the template under memory pressure."
+          ],
+          "comparison": {
+            "metric": "Second request for the same model",
+            "before": 203.95,
+            "after": 0.1,
+            "file": "PlaceableEntityFactory.swift",
+            "previous": "let loadedEntity = try await ModelLoader.load(named: type.assetName)\n\nlet containerEntity = ModelEntity()\ncontainerEntity.name = \"placed_\\(type.rawValue)\"\ncontainerEntity.addChild(loadedEntity)\n\n// Apply the model’s scale.\ncontainerEntity.generateCollisionShapes(recursive: true)\nreturn containerEntity",
+            "current": "private static let templates = NSCache<NSString, ModelEntity>()\nprivate static let recentKey: NSString = \"recent\"\n\nlet name = \"placed_\\(type.rawValue)\"\nif let template = templates.object(forKey: recentKey),\n   template.name == name {\n    return template.clone(recursive: true)\n}\n\n// After loading and preparing the model\ntemplates.setObject(\n    containerEntity.clone(recursive: true),\n    forKey: recentKey\n)\nreturn containerEntity"
+          },
+          "code": {
+            "file": "Bench.swift",
+            "source": "// Run immediately after the first request for this type.\nlet secondStart = ProcessInfo.processInfo.systemUptime\nlet second = await PlaceableEntityFactory.makeEntity(for: type)\nlet repeatMs = (ProcessInfo.processInfo.systemUptime - secondStart) * 1000\nprecondition(second !== model && second.name == model.name)\nprecondition(second.visualBounds(relativeTo: nil) == model.visualBounds(relativeTo: nil))"
+          },
+          "takeaway": "The Release build on Mac handled 55 repeat requests per version, five per asset after warm-up. The benchmark checked model bounds, collision components and independent positions. The first request still loads the asset. Camera tracking and rendering on iPad need a separate test."
+        },
+        {
           id: "scan",
           heading: "Where the desk ends",
           summary: "The keyboard’s size only tells us half the story. Our team used ARKit to find the surface and the corners marked by the user to define the usable area.",
@@ -560,7 +641,12 @@ let flatPos = SIMD3<Float>(focusPos.x, targetY, focusPos.z)`,
       id: "lawtionary",
       name: "Lawtionary",
       platform: "macOS",
+      cardDescription: "I built parts of a macOS legal editor and fixed a scroll jump that made readers lose their place while editing a clause.",
       description: "We built Lawtionary to speed up legal research. I worked on the macOS interface for its legal dictionary and contract editor.",
+      skills: [
+        { highlight: "Problem-solving" },
+        " · I traced a scroll jump to a duplicate update between SwiftUI and AppKit. Skipping that update kept readers on the clause they were editing.",
+      ],
       role: "Front-end Developer · macOS",
       // Dokumen contoh dan glosarium ada di previews/lawtionary/data.js.
       demo: { type: "lawtionary" },
@@ -806,6 +892,16 @@ case "txt", "":
           ],
         },
         {
+          "id": "editor-performance",
+          "heading": "How does the editor handle a long contract?",
+          "summary": "In a standalone macOS editor test, opening a 300-clause sample took a median of 36.5 ms. Inserting a character and laying out the text again took 5.2 ms.",
+          "paragraphs": [
+            "I used synthetic contracts with 20 and 300 clauses. I timed normalization and layout, then inserted one character halfway through each document. I compared the text, font and scroll position before and after the edit.",
+            "The shorter document took 18.5 ms to open and 0.6 ms to edit. These are medians from five runs per size after warming up. The test ran the AppKit editor separately, with no file download or AI processing."
+          ],
+          "takeaway": "The edit preserved the displayed font and scroll position. I also spotted a separate issue during import. A 32-point heading in the sample appeared at 18 points before typing. I’d trace that conversion next."
+        },
+        {
           id: "outcome",
           heading: "What I learned from my first macOS app",
           summary: "Learning how contracts are structured helped me see why the interface had to preserve two kinds of context. Readers need to know where a clause sits in a document and where a definition comes from.",
@@ -821,10 +917,15 @@ case "txt", "":
       id: "j-tour",
       name: "J-Tour",
       platform: "Mobile",
+      cardDescription: "I coordinated our three-person team and built the Flutter home screen for checking local weather and exploring Jember.",
       description: "A travel app for exploring Jember, from finding a beach or waterfall to planning the drive there.",
+      skills: [
+        { highlight: "Team coordination" },
+        " · I divided features across our three-person team and checked in daily. On Home, I used Riverpod to track loading and let visitors retry failed requests.",
+      ],
       // Ganti role dan cerita di bawah sesuai pembagian tugas tim.
       role: "Project Manager · Flutter Developer",
-      techStack: ["Flutter", "Dart", "Express", "Firebase"],
+      techStack: ["Flutter", "Dart", "Riverpod", "Express", "Firebase", "Cloudinary"],
       // Ikon di halaman detail. Foto kartu utama tetap di covers.
       detailIcon: { src: "assets/j-tour/icon.png", alt: "J-Tour app icon" },
       // Screenshot asli Flutter dari simulator iPhone 17 Pro. Ganti src, alt, dan caption di sini.
@@ -919,7 +1020,7 @@ case "txt", "":
               ],
               "code": {
                 "file": "homepage.dart",
-                "source": "  List<Place> get popularPlaces {\n    final placesState = ref.watch(placesProvider);\n    final places = placesState.places;\n    return places.where((place) => (place.rating ?? 0) >= 4.5).toList()\n      ..sort((a, b) => (b.rating ?? 0).compareTo(a.rating ?? 0));\n  }\n\n// Retry button in the error state\n                        const SizedBox(height: 8),\n                        ElevatedButton(\n                          onPressed: () {\n                            ref.read(placesProvider.notifier).refreshPlaces();\n                          },\n                          child: const Text('Coba Lagi'),\n                        ),"
+                "source": "final _homeSectionsProvider = Provider.autoDispose((ref) {\n  final places = ref.watch(placesProvider.select((state) => state.places));\n  return _HomeSections(places);\n});\n\n// Inside _HomeSections\nlate final List<Place> popularPlaces = _popularPlaces();\n\nList<Place> _popularPlaces() {\n  return places.where((place) => (place.rating ?? 0) >= 4.5).toList()\n    ..sort((a, b) => (b.rating ?? 0).compareTo(a.rating ?? 0));\n}\n\n// Inside HomePage.build\nfinal sections = ref.watch(_homeSectionsProvider);\nfinal popularPlacesList = sections.popularPlaces;\n\n// Retry button\nElevatedButton(\n  onPressed: () => ref.read(placesProvider.notifier).refreshPlaces(),\n  child: const Text('Coba Lagi'),\n),"
               }
             },
           ],
@@ -927,6 +1028,41 @@ case "txt", "":
             "We had about two months. I divided the features evenly between my teammates and worked on Home, where visitors could check local weather and browse destinations. I used Riverpod to watch the list of places. For our technical exercise, I filtered the popular list to ratings of 4.5 or higher and sorted it by rating.",
             "An empty list and a failed request needed different responses. I showed an empty state when no places qualified and a retry button when loading failed. The retry button lets visitors request the list again without leaving Home.",
           ],
+        },
+        {
+          "id": "carousel-performance",
+          "heading": "How much work does one carousel need?",
+          "summary": "In a Flutter widget test with 100 sample destinations, median carousel setup time fell by 56%, from 17.51 ms to 7.63 ms. The carousel still loops in both directions.",
+          "paragraphs": [
+            "I built Home for our travel app. To let visitors swipe in either direction, the original carousel started halfway through a list that repeated every destination 10,000 times. With 100 places, Home created a million references before the visitor saw the first card.",
+            "During a later performance review, an AI coding assistant implemented the changes below and ran the tests. The carousel now keeps the page count and uses the modulo operator (%) to pick each card on demand. With five places, page index 6 gives a remainder of 1, so Flutter shows the second destination."
+          ],
+          "comparison": {
+            "metric": "Carousel setup with 100 destinations",
+            "before": 17.51,
+            "after": 7.63,
+            "file": "popular_place_card.dart",
+            "previous": "// On every new list of destinations\n_infinitePlaces = List.generate(\n  widget.places.length * _multiplier,\n  (index) => widget.places[index % widget.places.length],\n);\n\n// Inside itemBuilder\nfinal place = _infinitePlaces![index];",
+            "current": "static const int _multiplier = 10000;\nint get _pageCount => widget.places.length * _multiplier;\n\n// PageView.builder uses itemCount: _pageCount\n// Inside itemBuilder\nfinal place = widget.places[index % widget.places.length];"
+          },
+          "examples": [
+            {
+              "heading": "Keeping the visitor’s place",
+              "paragraphs": [
+                "A screen size change also rebuilt the five lists on Home. The carousel saw a new list and reset its page controller. Riverpod now reuses the sorted sections until the source list changes. The controller stayed in place across 15 rebuilds.",
+                "With 1,000 sample destinations, the median time to retrieve the five sections on a rebuild fell from 0.307 ms to 0.005 ms. The first build still filters and sorts the list."
+              ],
+              "code": {
+                "file": "homepage.dart",
+                "source": "final _homeSectionsProvider = Provider.autoDispose((ref) {\n  final places = ref.watch(placesProvider.select((state) => state.places));\n  return _HomeSections(places);\n});\n\n// Inside HomePage.build\nfinal sections = ref.watch(_homeSectionsProvider);\nfinal popularPlacesList = sections.popularPlaces;\nfinal recommendedPlacesList = sections.recommendedPlaces;\nfinal mountainPlacesList = sections.mountainPlaces;\nfinal waterfallPlacesList = sections.waterfallPlaces;\nfinal beachPlacesList = sections.beachPlaces;"
+              }
+            }
+          ],
+          "code": {
+            "file": "home_test.dart",
+            "source": "// Local test helper mounts the carousel and pumps a frame.\nfinal timer = Stopwatch()..start();\nawait show(AutoCarouselPopularPlaces(places: items));\ntimer.stop();\nprint(timer.elapsedMicroseconds / 1000);"
+          },
+          "takeaway": "The test timed mounting the widget and pumping a frame, with 20 measurements per version after warm-up. With 100 places, setup took 15.07–22.79 ms before and 5.97–13.70 ms after. With five places, the ranges overlapped."
         },
         {
           id: "search",
@@ -1087,6 +1223,10 @@ case "txt", "":
         "Firebase"
       ],
       description: "I built a Flutter app that helps a guppy breeder schedule feedings, check water temperature, and see alerts while he’s on campus.",
+      skills: [
+        { highlight: "Critical thinking" },
+        " · I used Firestore to send feeder commands. Checking what the app could verify revealed a gap. It could tell the breeder a command was sent, but couldn’t confirm food had fallen.",
+      ],
       links: [
         {
           label: "View source on GitHub",
@@ -1293,6 +1433,19 @@ await _saveToPrefs();`
     },
   );
 });`
+          }
+        },
+        {
+          "id": "dashboard-performance",
+          "heading": "How quickly does the dashboard update?",
+          "summary": "In a local Flutter widget test, the median update took 1.5 ms for temperature and 1.8 ms for the next feeding time.",
+          "paragraphs": [
+            "I alternated between 26°C and 29°C, then between 08.00 and 12.00. After five warm-up rounds, I checked that all 30 readings and 30 schedule changes appeared correctly.",
+            "The stopwatch covers a simulated update and the widget test’s frame processing. I used a local stream, sample schedules and an explicit Roboto font. Measuring the time from the sensor to the phone would require the connected hardware and Firestore."
+          ],
+          "code": {
+            "file": "perf_test.dart",
+            "source": "final timer = Stopwatch()..start();\nstream.add(SuhuData.fromFirestore({'suhu': temp}));\nawait tester.pump();\nfinal label = find.text('${temp.toStringAsFixed(1)}°C');\nfor (var frame = 1; label.evaluate().isEmpty && frame < 5; frame++) {\n  await tester.pump();\n}\ntimer.stop();\nexpect(label, findsOneWidget);"
           }
         },
         {

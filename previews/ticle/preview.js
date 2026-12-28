@@ -101,7 +101,7 @@ function createAppPreview(demo) {
   insight.className = "preview-insight";
   insight.textContent = demo.insight;
 
-  header.querySelector(".case-summary").after(insight);
+  header.querySelector(".case-skills").after(insight);
 
   const cover = previewButton("feed", "Open Discover preview");
   cover.className = "preview-cover";

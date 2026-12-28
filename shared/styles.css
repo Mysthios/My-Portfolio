@@ -98,7 +98,16 @@ a:hover { color: var(--accent-hover); }
 
 .hero h1 {
   font-size: clamp(2.6rem, 6.4vw, 6.1rem);
+  letter-spacing: -0.055em;
   text-wrap: balance;
+}
+
+.profile-role {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2.3vw, 1.55rem);
+  line-height: 1.4;
+  font-weight: 500;
 }
 
 .hero-links {
@@ -189,7 +198,7 @@ a:hover { color: var(--accent-hover); }
   border-top: 1px solid var(--line);
 }
 
-#home, #projects, #about, #contact { scroll-margin-top: 1rem; }
+#home, #projects, #about, #experience, #education, #contact { scroll-margin-top: 1rem; }
 
 .section-heading {
   font-size: clamp(2rem, 4.5vw, 3.7rem);
@@ -348,6 +357,49 @@ a:hover { color: var(--accent-hover); }
 
 .about-copy p + p, .case-section p + p { margin-top: 0.95rem; }
 
+.profile-history {
+  max-width: 65ch;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.7vw, 1.16rem);
+}
+
+.history-entry + .history-entry {
+  margin-top: 1.8rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.history-period {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-entry h3 {
+  margin-top: 0.25rem;
+  color: var(--ink);
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+  letter-spacing: -0.035em;
+  font-weight: 560;
+  line-height: 1.25;
+}
+
+.history-organization {
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.history-description { margin-top: 0.65rem; }
+
+.history-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  font-weight: 550;
+}
+
 .contact-links, .text-links {
   display: flex;
   flex-wrap: wrap;
@@ -434,6 +486,19 @@ a:hover { color: var(--accent-hover); }
   color: var(--muted);
   font-size: clamp(1.14rem, 2.6vw, 1.48rem);
   line-height: 1.5;
+}
+
+.case-skills {
+  max-width: 58ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.65vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.case-skills strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Platform, teknologi, dan aksi proyek di bagian pembuka. */
@@ -533,6 +598,72 @@ a:hover { color: var(--accent-hover); }
 }
 
 .code-details .case-code { margin-top: 0.75rem; }
+
+.case-comparison {
+  --before: #a33832;
+  --after: #146440;
+  margin-block: 1.6rem;
+  padding-block: 1.2rem;
+  border-block: 1px solid var(--line);
+}
+
+.case-comparison > figcaption {
+  font-weight: 550;
+  margin-bottom: 0.9rem;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr) 6.2rem;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.95rem;
+  color: var(--before);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-row + .comparison-row {
+  margin-top: 0.5rem;
+  color: var(--after);
+}
+
+.comparison-row strong {
+  text-align: right;
+  font-weight: 650;
+}
+
+.comparison-track {
+  background: var(--preview);
+  border-radius: 1rem;
+}
+
+.comparison-track span {
+  display: block;
+  height: 0.45rem;
+  min-width: 2px;
+  background: currentColor;
+  border-radius: inherit;
+}
+
+.comparison-code .case-code figcaption {
+  color: var(--before);
+  background: #f9ebe7;
+  font-weight: 650;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.comparison-code .case-code + .case-code figcaption {
+  color: var(--after);
+  background: #e6f1e9;
+}
+
+.case-section:has(.case-comparison) .case-code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comparison-code .case-code + .case-code { margin-top: 1rem; }
 
 .case-section + .case-section {
   border-top: 1px solid var(--line);
@@ -803,11 +934,15 @@ body:has(#image-viewer[open], #tutorial-viewer[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .case-section:has(.case-comparison) .case-code pre {
+    padding: 0.8rem;
+    font-size: 0.79rem;
+  }
+
   .hero { gap: 1.4rem; }
 
   .hero h1 {
-    max-width: 14ch;
-    font-size: clamp(2.55rem, 10.3vw, 4rem);
+    font-size: clamp(2.2rem, 10.3vw, 4rem);
     text-wrap: wrap;
   }
 
@@ -828,6 +963,28 @@ body:has(#image-viewer[open], #tutorial-viewer[open]) { overflow: hidden; }
   }
 
   .case-icon { width: 100%; }
+
+  .case-header:has(.case-icon) > div { display: contents; }
+
+  .case-header:has(.case-icon) .case-platform,
+  .case-header:has(.case-icon) .case-skills,
+  .case-header:has(.case-icon) .case-actions {
+    grid-column: 1 / -1;
+  }
+
+  .case-header:has(.case-icon) .case-icon {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+
+  .case-header:has(.case-icon) h1,
+  .case-header:has(.case-icon) .case-role,
+  .case-header:has(.case-icon) .case-skills,
+  .case-header:has(.case-icon) .case-actions {
+    margin-block: 0;
+  }
+
+  .case-header:has(.case-icon) .case-summary { grid-column: 1 / -1; }
   .case-screenshots[data-count="3"] {
     grid-template-columns: none;
     grid-auto-flow: column;

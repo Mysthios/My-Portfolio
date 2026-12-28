@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Developer portfolio and project case studies.">
     <title>Developer Portfolio</title>
-    <link rel="stylesheet" href="shared/styles.css?v=13">
+    <link rel="stylesheet" href="shared/styles.css?v=17">
     <script src="vendor/anime.umd.min.js" defer></script>
-    <script src="data/content.js?v=23" defer></script>
+    <script src="data/content.js?v=28" defer></script>
     <script src="shared/app.js?v=3" defer></script>
-    <script src="pages/home.js?v=2" defer></script>
+    <script src="pages/home.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -23,6 +23,7 @@
       <section class="container hero" id="home" aria-labelledby="profile-name">
         <div>
           <h1 id="profile-name" tabindex="-1"></h1>
+          <p class="profile-role" id="profile-role"></p>
           <div class="hero-links">
             <a class="hero-link" href="#projects">View work</a>
             <a class="hero-link hero-link-secondary" href="#contact">Contact</a>
@@ -31,15 +32,25 @@
         <div class="portrait-frame" id="profile-photo"></div>
       </section>
 
+      <section class="container split-section" id="about" aria-labelledby="about-heading">
+        <h2 class="section-heading" id="about-heading" tabindex="-1">About Me</h2>
+        <div class="about-copy" id="profile-about"></div>
+      </section>
+
       <section class="container projects-section" id="projects" aria-labelledby="projects-heading">
-        <h2 class="section-heading" id="projects-heading" tabindex="-1">Selected work</h2>
+        <h2 class="section-heading" id="projects-heading" tabindex="-1">Selected Work</h2>
         <div class="project-grid" id="project-grid"></div>
         <p class="muted" id="empty-projects" hidden>No projects listed yet.</p>
       </section>
 
-      <section class="container split-section" id="about" aria-labelledby="about-heading">
-        <h2 class="section-heading" id="about-heading" tabindex="-1">About me</h2>
-        <div class="about-copy" id="profile-about"></div>
+      <section class="container split-section" id="experience" aria-labelledby="experience-heading">
+        <h2 class="section-heading" id="experience-heading" tabindex="-1">Experience</h2>
+        <div class="profile-history" id="experience-list"></div>
+      </section>
+
+      <section class="container split-section" id="education" aria-labelledby="education-heading">
+        <h2 class="section-heading" id="education-heading" tabindex="-1">Education</h2>
+        <div class="profile-history" id="education-list"></div>
       </section>
 
       <section class="container split-section" id="contact" aria-labelledby="contact-heading">
@@ -51,6 +62,16 @@
     <footer class="container site-footer">
       <a href="#home">Back to top</a>
     </footer>
+
+    <template id="history-entry-template">
+      <article class="history-entry">
+        <p class="history-period"></p>
+        <h3></h3>
+        <p class="history-organization"></p>
+        <p class="history-description"></p>
+        <a class="history-link" hidden></a>
+      </article>
+    </template>
 
     <template id="project-card-template">
       <a class="project-card" data-project-entry>

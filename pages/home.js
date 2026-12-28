@@ -9,19 +9,46 @@ const homeAnchors = new Map([
   ["#home", profileName],
   ["#projects", projectsHeading],
   ["#about", document.getElementById("about-heading")],
+  ["#experience", document.getElementById("experience-heading")],
+  ["#education", document.getElementById("education-heading")],
   ["#contact", document.getElementById("contact-heading")],
 ]);
 
 function renderProfile() {
   document.title = `${profile.name} | Portfolio`;
   if (profile.about?.length) {
-    document.querySelector('meta[name="description"]').content = profile.about[0];
+    document.querySelector('meta[name="description"]').content = [profile.name, profile.role, profile.about[0]].join(" · ");
   }
 
-  profileName.textContent = profile.name;
+  profileName.textContent = profile.greeting || profile.name;
+  document.getElementById("profile-role").textContent = profile.role || "";
   document.getElementById("profile-photo").append(createMedia(profile.photo));
   fillParagraphs(document.getElementById("profile-about"), profile.about);
   fillLinks(document.getElementById("profile-links"), profile.links);
+  renderHistory("experience", profile.experience);
+  renderHistory("education", profile.education);
+}
+
+function renderHistory(id, entries = []) {
+  const section = document.getElementById(id);
+  section.hidden = entries.length === 0;
+  const template = document.getElementById("history-entry-template");
+  const items = entries.map(({ title, organization, period, description, link }) => {
+    const entry = template.content.firstElementChild.cloneNode(true);
+    entry.querySelector("h3").textContent = title;
+    entry.querySelector(".history-period").textContent = period;
+    entry.querySelector(".history-organization").textContent = organization;
+    entry.querySelector(".history-description").textContent = description;
+
+    if (link?.url) {
+      const anchor = entry.querySelector(".history-link");
+      anchor.href = link.url;
+      anchor.textContent = link.label;
+      anchor.hidden = false;
+    }
+    return entry;
+  });
+  document.getElementById(id + "-list").replaceChildren(...items);
 }
 
 function getProjectHref(id) {
@@ -44,7 +71,7 @@ function renderProjects() {
     card.setAttribute("aria-describedby", techStack.id);
 
     card.querySelector(".eyebrow").textContent = project.platform;
-    card.querySelector(".card-description").textContent = project.description;
+    card.querySelector(".card-description").textContent = project.cardDescription || project.description;
     card.prepend(buildPreview(project));
     return card;
   });
